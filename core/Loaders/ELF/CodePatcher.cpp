@@ -11,7 +11,9 @@
 #endif
 
 
-extern "C" unsigned long _tls_index;
+#ifndef _WIN32
+static unsigned long _tls_index = 0;
+#endif
 
 namespace PS4::Loader::ELF {
 
@@ -55,6 +57,7 @@ u8* allocatePatchCode(void* addr, size_t size) {
 }
 
 void patchCode(Module& module, u8* code_ptr, size_t size) {
+#if defined(__x86_64__) || defined(_M_X64)
     using namespace Xbyak::util;
     
     log("Patching code at %p size %llu\n", code_ptr, size);
@@ -123,6 +126,10 @@ void patchCode(Module& module, u8* code_ptr, size_t size) {
     }
 
     log("Done\n");
+#else
+    (void)module; (void)code_ptr; (void)size;
+    Helpers::panic("patchCode is only supported on x86_64\n");
+#endif
 }
 
 // This patch eliminates red zone usage from a function.
@@ -200,6 +207,7 @@ void patchCode(Module& module, u8* code_ptr, size_t size) {
 //      the previously saved registers.
 //
 void patchRedZone(u8* func_start, u8* func_end, u8* entry_patch_addr, size_t entry_patch_size, u8* exit_patch_addr, size_t exit_patch_size) {
+#if defined(__x86_64__) || defined(_M_X64)
     using namespace Xbyak::util;
 
     auto zydis_to_xbyak = [](const ZydisRegister r) -> Xbyak::Reg {
@@ -450,6 +458,10 @@ void patchRedZone(u8* func_start, u8* func_end, u8* entry_patch_addr, size_t ent
     code->jmp(patch_code_ptr);
 
     log("Done\n");
+#else
+    (void)func_start; (void)func_end; (void)entry_patch_addr; (void)entry_patch_size; (void)exit_patch_addr; (void)exit_patch_size;
+    Helpers::panic("patchRedZone is only supported on x86_64\n");
+#endif
 }
 
 }   // End namespace Loader::ELF

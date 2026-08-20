@@ -197,12 +197,11 @@ public:
         const char* str_ptr = PS4::Loader::stubbed_symbols.back().c_str();
         s32* ret_val_ptr = &PS4::Loader::stubbed_symbol_ret_vals.back();
 
+#if defined(__x86_64__) || defined(_M_X64)
+        using namespace Xbyak::util;
+
         auto code = std::make_unique<Xbyak::CodeGenerator>(128);
         
-        const Xbyak::Reg64 rax(Xbyak::Operand::RAX);
-        const Xbyak::Reg64 rsi(Xbyak::Operand::RSI);
-        const Xbyak::Reg64 rdi(Xbyak::Operand::RDI);
-
         code->mov(rdi, (u64)str_ptr);
         code->mov(rsi, (u64)ret_val_ptr);
         code->mov(rax, (u64)&PS4::Loader::stubbedSymbol);
@@ -210,6 +209,9 @@ public:
 
         void* ptr = (void*)code->getCode();
         PS4::Loader::stubbed_symbol_handlers.push_back(std::move(code));
+#else
+        void* ptr = (void*)&PS4::Loader::stubbedSymbol;
+#endif
         addSymbolExport(nid, name, lib, module, ptr);
     }
 

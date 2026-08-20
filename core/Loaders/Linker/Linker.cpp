@@ -30,13 +30,11 @@ void* generateTrampolineForUnresolvedSymbol(App& app, const std::string& sym_nam
     app.unresolved_symbols.push_back(sym_name);
     const char* str_ptr = app.unresolved_symbols.back().c_str();
 
+#if defined(__x86_64__) || defined(_M_X64)
+    using namespace Xbyak::util;
+
     auto code = std::make_unique<Xbyak::CodeGenerator>(128);
     
-    const Xbyak::Reg64 rax(Xbyak::Operand::RAX);
-    const Xbyak::Reg64 rdx(Xbyak::Operand::RDX);
-    const Xbyak::Reg64 rsi(Xbyak::Operand::RSI);
-    const Xbyak::Reg64 rdi(Xbyak::Operand::RDI);
-
     code->mov(rdi, (u64)str_ptr);
     code->mov(rsi, (u64)lib_name);
     code->mov(rdx, (u64)mod_name);
@@ -46,6 +44,9 @@ void* generateTrampolineForUnresolvedSymbol(App& app, const std::string& sym_nam
     void* ptr = (void*)code->getCode();
     app.unresolved_symbol_handlers.push_back(std::move(code));
     return ptr;
+#else
+    return (void*)&unresolvedSymbol;
+#endif
 }
 
 App loadAndLink(const fs::path& path) {
