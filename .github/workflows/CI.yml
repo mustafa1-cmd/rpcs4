@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    name: Linux (GCC)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y build-essential cmake git pkg-config \
+            g++-13 qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 \
+            libqt6widgets6 libqt6network6 libvulkan-dev \
+            vulkan-validationlayers-dev spirv-tools glslang-tools \
+            libsdl2-dev libxxhash-dev
+          sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100
+          sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+
+      - name: Build
+        run: |
+          cmake --build build --parallel $(nproc)
+
+  build-windows:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.5.3'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2022_64'
+          modules: 'qtbase,qtnetwork'
+          dir: '${{ github.workspace }}/Qt'
+          install-deps: 'true'
+
+      - name: Install Vulkan SDK
+        uses: humbletim/install-vulkan-sdk-action@v1.4
+        with:
+          version: '1.3.280.0'
+
+      - name: Install SDL2 via vcpkg
+        run: |
+          vcpkg install sdl2:x64-windows
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2022_64" `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+
+      - name: Build
+        run: |
+          cmake --build build --parallel --config Release
+
+  build-macos:
+    name: macOS (Clang)
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          brew install cmake qt6 vulkan-loader sdl2 xxhash
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_PREFIX_PATH="$(brew --prefix qt6)"
+
+      - name: Build
+        run: |
+          cmake --build build --parallel $(sysctl -n hw.ncpu)
+
+  clang-format:
+    name: Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: |
+          sudo apt install -y clang-format
+
+      - name: Check formatting
+        run: |
+          find src/ -name '*.cpp' -o -name '*.hpp' | xargs clang-format --dry-run --Werror

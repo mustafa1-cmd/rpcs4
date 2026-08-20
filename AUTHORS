@@ -1,0 +1,6 @@
+RPCS4 - PlayStation 4 Emulator
+
+Core emulation engine based on ChonkyStation4.
+Qt6 GUI and build system by RPCS4 contributors.
+
+See individual file headers and git history for detailed authorship.

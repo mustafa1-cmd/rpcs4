@@ -1,0 +1,67 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+.idea/
+*.swp
+*.swo
+*~
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Compiled objects
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# Qt generated files
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*.qm
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Debug symbols
+*.dSYM/
+*.pdb
+
+# Packages
+*.zip
+*.tar.gz
+*.7z
+*.deb
+*.rpm
+
+# Logs
+*.log
+
+# Config (user-local)
+*.ini
+!resources/
+
+# Dependencies (if not using submodules)
+Dependencies/*/build/

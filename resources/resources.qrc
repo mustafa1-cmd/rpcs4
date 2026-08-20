@@ -1,0 +1,13 @@
+<!--
+  RPCS4 - Qt Resource File
+  Contains application resources: stylesheets, icons, etc.
+-->
+<RCC version="1.0">
+    <qresource prefix="/styles">
+        <file>styles/dark_theme.qss</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file>icons/app.png</file>
+        <file>icons/rpcs4.png</file>
+    </qresource>
+</RCC>
