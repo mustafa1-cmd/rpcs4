@@ -12,6 +12,8 @@
 #include <filesystem>
 #include <iterator>
 #include <cstring>
+#include <utility>
+#include <exception>
 
 
 #ifndef __has_builtin
