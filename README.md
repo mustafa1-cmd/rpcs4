@@ -1,14 +1,14 @@
 # RPCS4
 
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/rpcs4/rpcs4/CI.yml?branch=master&logo=github&label=Actions)](https://github.com/rpcs4/rpcs4/actions/workflows/CI.yml)
-[![RPCS4 Discord Server](https://img.shields.io/discord/272035812277878785?color=5865F2&label=RPCS4%20Discord&logo=discord&logoColor=white)](https://discord.gg/rpcs4)
+[![RPCS4 Discord Server](https://img.shields.io/discord/https://discord.gg/gqz8APTfbE?color=5865F2&label=RPCS4%20Discord&logo=discord&logoColor=white)](https://discord.gg/gqz8APTfbE)
 
 An open-source PlayStation 4 emulator, written in C++ for Windows, Linux, and macOS.
 
 RPCS4 is a Qt6-based desktop emulator that provides a familiar game management interface, Vulkan rendering, and high-level emulation of the PS4 operating system. The project aims to preserve the desktop-emulator workflow that PS4 enthusiasts expect while delivering accurate and performant emulation.
 
 You can find more information on our [**Wiki**](https://github.com/rpcs4/rpcs4/wiki).
-For discussion about this emulator, PS4 emulation, and game compatibility reports, please visit our [**Discord server**](https://discord.gg/rpcs4).
+For discussion about this emulator, PS4 emulation, and game compatibility reports, please visit our [**Discord server**](https://discord.gg/gqz8APTfbE).
 
 ## Features
 
@@ -40,7 +40,7 @@ If you want to contribute as a developer, please take a look at the following:
 * [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines and coding style
 * [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community guidelines
 
-You should also contact the developers in our [Discord server](https://discord.gg/rpcs4) to learn more about the current state of the emulator.
+You should also contact the developers in our [Discord server](https://discord.gg/gqz8APTfbE) to learn more about the current state of the emulator.
 
 ### AI Use
 
@@ -50,7 +50,7 @@ We have unfortunately seen a rise in untested and unverified AI-generated slop b
 
 **Pull requests opened by AI agents or automated tools must include a disclosure in the PR description** stating the scope of AI involvement — which parts were AI-generated and what human testing or review was performed prior to submission. PRs that omit this disclosure may be closed without review.
 
-If you are unsure about your work, open a discussion issue to talk it through with the team, or reach out to a maintainer on [Discord](https://discord.gg/rpcs4).
+If you are unsure about your work, open a discussion issue to talk it through with the team, or reach out to a maintainer on [Discord](https://discord.gg/gqz8APTfbE).
 
 ## Building
 
