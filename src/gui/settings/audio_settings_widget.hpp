@@ -13,22 +13,22 @@ class QSpinBox;
 class QGroupBox;
 
 class AudioSettingsWidget : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit AudioSettingsWidget(QWidget* parent = nullptr);
+  explicit AudioSettingsWidget(QWidget *parent = nullptr);
 
-    void loadSettings();
-    void saveSettings();
+  void loadSettings();
+  void saveSettings();
 
 private:
-    void setupUi();
+  void setupUi();
 
-    QGroupBox* m_outputGroup = nullptr;
-    QComboBox* m_audioBackendCombo = nullptr;
-    QComboBox* m_outputDeviceCombo = nullptr;
-    QSlider* m_volumeSlider = nullptr;
-    QLabel* m_volumeLabel = nullptr;
-    QCheckBox* m_audioEnabledCheck = nullptr;
-    QSpinBox* m_audioBufferSpin = nullptr;
+  QGroupBox *m_outputGroup = nullptr;
+  QComboBox *m_audioBackendCombo = nullptr;
+  QComboBox *m_outputDeviceCombo = nullptr;
+  QSlider *m_volumeSlider = nullptr;
+  QLabel *m_volumeLabel = nullptr;
+  QCheckBox *m_audioEnabledCheck = nullptr;
+  QSpinBox *m_audioBufferSpin = nullptr;
 };

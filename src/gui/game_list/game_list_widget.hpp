@@ -3,13 +3,13 @@
 
 #pragma once
 
-#include <QWidget>
-#include <QTableView>
 #include <QAbstractTableModel>
+#include <QItemSelection>
+#include <QList>
 #include <QSortFilterProxyModel>
 #include <QStyledItemDelegate>
-#include <QList>
-#include <QItemSelection>
+#include <QTableView>
+#include <QWidget>
 #include <functional>
 
 #include "util/game_info.hpp"
@@ -19,42 +19,43 @@
 // ============================================================================
 
 class GameListModel : public QAbstractTableModel {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    enum Columns {
-        ColIcon = 0,
-        ColTitle,
-        ColVersion,
-        ColSerial,
-        ColFirmware,
-        ColStatus,
-        ColPlayTime,
-        ColLastPlayed,
-        ColCount
-    };
+  enum Columns {
+    ColIcon = 0,
+    ColTitle,
+    ColVersion,
+    ColSerial,
+    ColFirmware,
+    ColStatus,
+    ColPlayTime,
+    ColLastPlayed,
+    ColCount
+  };
 
-    explicit GameListModel(QObject* parent = nullptr);
-    ~GameListModel() override = default;
+  explicit GameListModel(QObject *parent = nullptr);
+  ~GameListModel() override = default;
 
-    // QAbstractTableModel interface
-    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
-    int columnCount(const QModelIndex& parent = QModelIndex()) const override;
-    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
-    QVariant headerData(int section, Qt::Orientation orientation,
-                        int role = Qt::DisplayRole) const override;
-    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
+  // QAbstractTableModel interface
+  int rowCount(const QModelIndex &parent = QModelIndex()) const override;
+  int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+  QVariant data(const QModelIndex &index,
+                int role = Qt::DisplayRole) const override;
+  QVariant headerData(int section, Qt::Orientation orientation,
+                      int role = Qt::DisplayRole) const override;
+  void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
 
-    // Data management
-    void setGames(const QList<GameInfo>& games);
-    const QList<GameInfo>& games() const { return m_games; }
-    GameInfo gameAt(int row) const;
-    GameInfo gameAt(const QModelIndex& index) const;
-    int rowForTitleId(const QString& titleId) const;
-    void clear();
+  // Data management
+  void setGames(const QList<GameInfo> &games);
+  const QList<GameInfo> &games() const { return m_games; }
+  GameInfo gameAt(int row) const;
+  GameInfo gameAt(const QModelIndex &index) const;
+  int rowForTitleId(const QString &titleId) const;
+  void clear();
 
 private:
-    QList<GameInfo> m_games;
+  QList<GameInfo> m_games;
 };
 
 // ============================================================================
@@ -62,16 +63,16 @@ private:
 // ============================================================================
 
 class GameIconDelegate : public QStyledItemDelegate {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit GameIconDelegate(QObject* parent = nullptr);
-    ~GameIconDelegate() override = default;
+  explicit GameIconDelegate(QObject *parent = nullptr);
+  ~GameIconDelegate() override = default;
 
-    void paint(QPainter* painter, const QStyleOptionViewItem& option,
-               const QModelIndex& index) const override;
-    QSize sizeHint(const QStyleOptionViewItem& option,
-                   const QModelIndex& index) const override;
+  void paint(QPainter *painter, const QStyleOptionViewItem &option,
+             const QModelIndex &index) const override;
+  QSize sizeHint(const QStyleOptionViewItem &option,
+                 const QModelIndex &index) const override;
 };
 
 // ============================================================================
@@ -79,16 +80,16 @@ public:
 // ============================================================================
 
 class GameStatusDelegate : public QStyledItemDelegate {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit GameStatusDelegate(QObject* parent = nullptr);
-    ~GameStatusDelegate() override = default;
+  explicit GameStatusDelegate(QObject *parent = nullptr);
+  ~GameStatusDelegate() override = default;
 
-    void paint(QPainter* painter, const QStyleOptionViewItem& option,
-               const QModelIndex& index) const override;
-    QSize sizeHint(const QStyleOptionViewItem& option,
-                   const QModelIndex& index) const override;
+  void paint(QPainter *painter, const QStyleOptionViewItem &option,
+             const QModelIndex &index) const override;
+  QSize sizeHint(const QStyleOptionViewItem &option,
+                 const QModelIndex &index) const override;
 };
 
 // ============================================================================
@@ -96,60 +97,61 @@ public:
 // ============================================================================
 
 class GameListWidget : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit GameListWidget(QWidget* parent = nullptr);
-    ~GameListWidget() override = default;
+  explicit GameListWidget(QWidget *parent = nullptr);
+  ~GameListWidget() override = default;
 
-    // Set the game data
-    void setGames(const QList<GameInfo>& games);
+  // Set the game data
+  void setGames(const QList<GameInfo> &games);
 
-    // Get the currently selected game (or null if none)
-    const GameInfo* selectedGame() const;
-    GameInfo selectedGameCopy() const;
-    bool hasSelection() const;
+  // Get the currently selected game (or null if none)
+  const GameInfo *selectedGame() const;
+  GameInfo selectedGameCopy() const;
+  bool hasSelection() const;
 
-    // Get the underlying model and views
-    GameListModel* model() const { return m_model; }
-    QTableView* tableView() const { return m_tableView; }
-    QSortFilterProxyModel* proxyModel() const { return m_proxyModel; }
+  // Get the underlying model and views
+  GameListModel *model() const { return m_model; }
+  QTableView *tableView() const { return m_tableView; }
+  QSortFilterProxyModel *proxyModel() const { return m_proxyModel; }
 
-    // Filtering
-    void setFilterText(const QString& text);
-    void setShowHidden(bool show);
+  // Filtering
+  void setFilterText(const QString &text);
+  void setShowHidden(bool show);
 
-    // Selection control
-    void clearSelection();
-    void setEnabled(bool enabled);
+  // Selection control
+  void clearSelection();
+  void setEnabled(bool enabled);
 
-    // Column visibility
-    void setColumnHidden(int column, bool hidden);
+  // Column visibility
+  void setColumnHidden(int column, bool hidden);
 
-    // Sort control
-    void sortByColumn(int column, Qt::SortOrder order);
+  // Sort control
+  void sortByColumn(int column, Qt::SortOrder order);
 
 signals:
-    void gameDoubleClicked(const GameInfo& game);
-    void gameSelected(const GameInfo* game);
-    void contextMenuRequested(const QPoint& globalPos, const GameInfo& game);
+  void gameDoubleClicked(const GameInfo &game);
+  void gameSelected(const GameInfo *game);
+  void contextMenuRequested(const QPoint &globalPos, const GameInfo &game);
 
 public slots:
-    void selectGame(const QString& titleId);
+  void selectGame(const QString &titleId);
 
 private slots:
-    void onDoubleClicked(const QModelIndex& index);
-    void onSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
-    void onContextMenu(const QPoint& pos);
+  void onDoubleClicked(const QModelIndex &index);
+  void onSelectionChanged(const QItemSelection &selected,
+                          const QItemSelection &deselected);
+  void onContextMenu(const QPoint &pos);
 
 private:
-    void setupUi();
-    void setupConnections();
+  void setupUi();
+  void setupConnections();
 
-    GameListModel* m_model = nullptr;
-    QSortFilterProxyModel* m_proxyModel = nullptr;
-    QTableView* m_tableView = nullptr;
-    GameIconDelegate* m_iconDelegate = nullptr;
-    GameStatusDelegate* m_statusDelegate = nullptr;
-    bool m_showHidden = false;
+  GameListModel *m_model = nullptr;
+  QSortFilterProxyModel *m_proxyModel = nullptr;
+  QTableView *m_tableView = nullptr;
+  GameIconDelegate *m_iconDelegate = nullptr;
+  GameStatusDelegate *m_statusDelegate = nullptr;
+  bool m_showHidden = false;
 };
