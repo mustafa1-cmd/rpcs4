@@ -1,7 +1,7 @@
 # RPCS4
 
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/rpcs4/rpcs4/CI.yml?branch=master&logo=github&label=Actions)](https://github.com/rpcs4/rpcs4/actions/workflows/CI.yml)
-[![RPCS4 Discord Server](https://img.shields.io/discord/https://discord.gg/gqz8APTfbE?color=5865F2&label=RPCS4%20Discord&logo=discord&logoColor=white)](https://discord.gg/gqz8APTfbE)
+[![RPCS4 Discord Server](https://img.shields.io/discord/1454877158064390196?color=5865F2&label=RPCS4%20Discord&logo=discord&logoColor=white)](https://discord.gg/gqz8APTfbE)
 
 An open-source PlayStation 4 emulator, written in C++ for Windows, Linux, and macOS.
 
