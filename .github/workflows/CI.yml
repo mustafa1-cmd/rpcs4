@@ -9,7 +9,7 @@ on:
 jobs:
   build-linux:
     name: Linux (GCC)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,6 +17,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
           sudo apt update
           sudo apt install -y build-essential cmake git pkg-config \
             g++-13 qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 \
@@ -48,7 +49,7 @@ jobs:
           version: '6.5.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_msvc2022_64'
+          arch: 'win64_msvc2019_64'
           dir: '${{ github.workspace }}/Qt'
           install-deps: 'true'
 
@@ -64,7 +65,7 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64 `
-            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2022_64" `
+            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2019_64" `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
 
       - name: Build
