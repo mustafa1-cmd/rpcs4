@@ -182,18 +182,18 @@ if(SDL2_FOUND)
     target_link_libraries(rpcs4_core PRIVATE ${SDL2_LIBRARIES})
 endif()
 
-find_package(glslang CONFIG QUIET HINTS /usr/lib/x86_64-linux-gnu/cmake/glslang /usr/lib/cmake/glslang)
-if(glslang_FOUND)
+if(TARGET glslang::glslang)
     target_link_libraries(rpcs4_core PUBLIC
         glslang::glslang
         glslang::SPIRV
         glslang::glslang-default-resource-limits
     )
-else()
-    find_library(GLSLANG_LIB glslang)
-    find_library(SPIRV_LIB SPIRV)
-    find_library(GLSLANG_LIMITS_LIB glslang-default-resource-limits)
-    target_link_libraries(rpcs4_core PUBLIC ${GLSLANG_LIB} ${SPIRV_LIB} ${GLSLANG_LIMITS_LIB})
+elseif(TARGET glslang)
+    target_link_libraries(rpcs4_core PUBLIC
+        glslang
+        SPIRV
+        glslang-default-resource-limits
+    )
 endif()
 
 target_link_libraries(rpcs4_core PUBLIC

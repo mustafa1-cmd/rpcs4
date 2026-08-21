@@ -123,6 +123,16 @@ endforeach()
 set(DEP_INCLUDE_DIRS ${FILTERED_DEP_INCLUDE_DIRS})
 
 # ----------------------------------------------------------------------------
+# Submodule Dependencies
+# ----------------------------------------------------------------------------
+set(ENABLE_GLSLANG_BINARIES OFF CACHE BOOL "" FORCE)
+set(GLSLANG_TESTS OFF CACHE BOOL "" FORCE)
+find_package(glslang CONFIG QUIET)
+if(NOT glslang_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/Dependencies/glslang/CMakeLists.txt")
+    add_subdirectory(Dependencies/glslang)
+endif()
+
+# ----------------------------------------------------------------------------
 # Core Static Library
 # ----------------------------------------------------------------------------
 add_subdirectory(core)
