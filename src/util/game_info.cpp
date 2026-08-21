@@ -123,7 +123,7 @@ static bool readSFO(const QString &path,
       strings[key] = value;
       break;
     }
-    case 0x0404: // Integer
+    case 0x0402: // Integer
     {
       if (data_pos + 4 <= static_cast<size_t>(data.size())) {
         std::uint32_t value;

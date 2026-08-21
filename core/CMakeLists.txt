@@ -38,6 +38,23 @@ file(GLOB CORE_GCN_DETILER_C_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/GCN/Detiler/*.c
 # GCN Detiler GNM - C sources for GNM data format handling
 file(GLOB CORE_GCN_DETILER_GNM_C_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/GCN/Detiler/gnm/*.c)
 
+# Dependency sources
+file(GLOB DEP_XXHASH_SOURCES ${CMAKE_SOURCE_DIR}/Dependencies/xxHash/xxhash.c)
+file(GLOB DEP_MINIZ_SOURCES
+    ${CMAKE_SOURCE_DIR}/Dependencies/miniz/miniz.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/miniz/miniz_tinfl.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/miniz/miniz_tdef.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/miniz/miniz_zip.c
+)
+file(GLOB DEP_ZYDIS_SOURCES
+    ${CMAKE_SOURCE_DIR}/Dependencies/zydis/src/*.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/zydis/dependencies/zycore/src/*.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/zydis/dependencies/zycore/src/API/*.c
+)
+file(GLOB DEP_LIBCO_SOURCES
+    ${CMAKE_SOURCE_DIR}/Dependencies/cppco/thirdparty/libco/libco.c
+)
+
 # Loaders - ELF, App, SFO, Linker
 file(GLOB CORE_LOADERS_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Loaders/*.cpp)
 file(GLOB CORE_LOADERS_ELF_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Loaders/ELF/*.cpp)
@@ -92,6 +109,10 @@ set(CORE_EMULATOR_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Emulator.cpp)
 set(ALL_CORE_SOURCES
     ${CORE_ROOT_SOURCES}
     ${CORE_COMMON_SOURCES}
+    ${DEP_XXHASH_SOURCES}
+    ${DEP_MINIZ_SOURCES}
+    ${DEP_ZYDIS_SOURCES}
+    ${DEP_LIBCO_SOURCES}
     ${CORE_GCN_SOURCES}
     ${CORE_GCN_SHADER_SOURCES}
     ${CORE_GCN_VULKAN_SOURCES}
@@ -139,6 +160,9 @@ set(ALL_CORE_SOURCES
 # Remove duplicates (in case GLOB picked up any)
 list(REMOVE_DUPLICATES ALL_CORE_SOURCES)
 
+# Generate dummy miniz_export.h in build directory to avoid modifying miniz submodule
+file(WRITE "${CMAKE_BINARY_DIR}/miniz_export.h" "#pragma once\n#define MINIZ_EXPORT\n")
+
 # ----------------------------------------------------------------------------
 # Build the static library
 # ----------------------------------------------------------------------------
@@ -149,12 +173,27 @@ target_include_directories(rpcs4_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/Common
     ${DEP_INCLUDE_DIRS}
+    ${CMAKE_BINARY_DIR}
 )
 
 # Link against dependencies
 if(SDL2_FOUND)
     target_include_directories(rpcs4_core PRIVATE ${SDL2_INCLUDE_DIRS})
     target_link_libraries(rpcs4_core PRIVATE ${SDL2_LIBRARIES})
+endif()
+
+find_package(glslang CONFIG QUIET HINTS /usr/lib/x86_64-linux-gnu/cmake/glslang /usr/lib/cmake/glslang)
+if(glslang_FOUND)
+    target_link_libraries(rpcs4_core PUBLIC
+        glslang::glslang
+        glslang::SPIRV
+        glslang::glslang-default-resource-limits
+    )
+else()
+    find_library(GLSLANG_LIB glslang)
+    find_library(SPIRV_LIB SPIRV)
+    find_library(GLSLANG_LIMITS_LIB glslang-default-resource-limits)
+    target_link_libraries(rpcs4_core PUBLIC ${GLSLANG_LIB} ${SPIRV_LIB} ${GLSLANG_LIMITS_LIB})
 endif()
 
 target_link_libraries(rpcs4_core PUBLIC
@@ -187,11 +226,15 @@ target_compile_options(rpcs4_core PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/W3>
 )
 
-# C files (Detiler) need C11 or C17
+# C files (Detiler, xxHash, Miniz, Zydis, libco) need C11 or C17
 target_compile_features(rpcs4_core PRIVATE c_std_11)
 set_source_files_properties(
     ${CORE_GCN_DETILER_C_SOURCES}
     ${CORE_GCN_DETILER_GNM_C_SOURCES}
+    ${DEP_XXHASH_SOURCES}
+    ${DEP_MINIZ_SOURCES}
+    ${DEP_ZYDIS_SOURCES}
+    ${DEP_LIBCO_SOURCES}
     PROPERTIES LANGUAGE C
 )
 
@@ -210,6 +253,10 @@ if(UNIX)
         _GNU_SOURCE
     )
 endif()
+
+target_compile_definitions(rpcs4_core PRIVATE
+    MINIZ_EXPORT=
+)
 
 # Suppress some warnings in third-party-like code
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

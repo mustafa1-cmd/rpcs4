@@ -128,13 +128,13 @@ void GameCardDelegate::paint(QPainter *painter,
   painter->setClipPath(clipPath);
 
   // Try to get cover art, fall back to icon
-  QVariant coverData = index.data(GameCoverRole);
+  QVariant coverData = index.data(GameGridModel::GameCoverRole);
   QPixmap coverPixmap;
   if (coverData.isValid()) {
     coverPixmap = coverData.value<QPixmap>();
   }
   if (coverPixmap.isNull()) {
-    QVariant iconData = index.data(GameIconRole);
+    QVariant iconData = index.data(GameGridModel::GameIconRole);
     if (iconData.isValid()) {
       coverPixmap = iconData.value<QPixmap>();
     }
@@ -164,7 +164,7 @@ void GameCardDelegate::paint(QPainter *painter,
                  cardRect.bottom() - textAreaY + coverPadding);
 
   // Game title
-  QString title = index.data(GameTitleRole).toString();
+  QString title = index.data(GameGridModel::GameTitleRole).toString();
   QFont titleFont = option.font;
   titleFont.setPointSize(11);
   titleFont.setBold(true);
@@ -177,7 +177,7 @@ void GameCardDelegate::paint(QPainter *painter,
   painter->drawText(textArea.x(), textArea.y() + titleFm.ascent(), elidedTitle);
 
   // Serial
-  QString serial = index.data(GameSerialRole).toString();
+  QString serial = index.data(GameGridModel::GameSerialRole).toString();
   QFont serialFont = option.font;
   serialFont.setPointSize(9);
   painter->setFont(serialFont);

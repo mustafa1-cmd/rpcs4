@@ -108,7 +108,7 @@ void ControllerDiagramWidget::paintEvent(QPaintEvent * /*event*/) {
 
   drawButton(QStringLiteral("△"), faceX, faceCY - faceSpacing, 13);
   drawButton(QStringLiteral("□"), faceX - faceSpacing, faceCY, 13);
-  drawButton(QStringLiteral("✕"), faceX + faceSpacing, faceCY, 13, 13);
+  drawButton(QStringLiteral("✕"), faceX + faceSpacing, faceCY, 13);
   drawButton(QStringLiteral("○"), faceX, faceCY + faceSpacing, 13);
 
   // D-Pad (left side) - simplified as a cross

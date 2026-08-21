@@ -1,6 +1,12 @@
 #ifndef _GNM_TEXTURE_H_
 #define _GNM_TEXTURE_H_
 
+#ifndef __cplusplus
+#ifndef static_assert
+#define static_assert _Static_assert
+#endif
+#endif
+
 #include "dataformat.h"
 #include "error.h"
 #include "types.h"
@@ -108,7 +114,7 @@ typedef struct {
 	// register 7
 	uint32_t metadataaddr;
 } GnmTexture;
-_Static_assert(sizeof(GnmTexture) == 0x20, "");
+static_assert(sizeof(GnmTexture) == 0x20, "");
 
 GnmError gnmCreateTexture(
     GnmTexture* tex, const GnmTextureCreateInfo* createinfo

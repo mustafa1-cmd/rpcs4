@@ -92,6 +92,7 @@ endif()
 set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}
     ${CMAKE_SOURCE_DIR}/core
+    ${CMAKE_SOURCE_DIR}/Dependencies
     ${CMAKE_SOURCE_DIR}/Dependencies/CLI11
     ${CMAKE_SOURCE_DIR}/Dependencies/ELFIO
     ${CMAKE_SOURCE_DIR}/Dependencies/TinySHA1
@@ -104,8 +105,10 @@ set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}/Dependencies/miniz
     ${CMAKE_SOURCE_DIR}/Dependencies/VulkanMemoryAllocator/include
     ${CMAKE_SOURCE_DIR}/Dependencies/glslang
+    ${CMAKE_SOURCE_DIR}/Dependencies/glslang/glslang
     ${CMAKE_SOURCE_DIR}/Dependencies/Dolphin
     ${CMAKE_SOURCE_DIR}/Dependencies/zydis/include
+    ${CMAKE_SOURCE_DIR}/Dependencies/zydis/src
     ${CMAKE_SOURCE_DIR}/Dependencies/zydis/dependencies/zycore/include
     ${CMAKE_SOURCE_DIR}/Dependencies/nvidia_aftermath/include
 )
