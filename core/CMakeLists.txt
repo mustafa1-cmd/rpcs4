@@ -147,6 +147,7 @@ add_library(rpcs4_core STATIC ${ALL_CORE_SOURCES})
 # Include paths for the core (uses angle-bracket includes like <Common.hpp>)
 target_include_directories(rpcs4_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/Common
     ${DEP_INCLUDE_DIRS}
 )
 

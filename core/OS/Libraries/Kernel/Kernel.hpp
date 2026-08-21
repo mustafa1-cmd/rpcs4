@@ -210,6 +210,13 @@ void PS4_FUNC sceKernelDebugOutText(s64 unknown, char* text);
 s32 PS4_FUNC __sys_regmgr_call();
 
 // Signal
+#ifdef sa_handler
+#undef sa_handler
+#endif
+#ifdef sa_sigaction
+#undef sa_sigaction
+#endif
+
 struct Siginfo;
 struct Sigset {
     u32 bits[4];

@@ -192,12 +192,13 @@ public:
 
     void addSymbolStub(const std::string& nid, const std::string& name, const std::string& lib, const std::string& module, s32 ret_val = 0) {
         // TODO: This code is duplicated from Linker.cpp
-        using namespace Xbyak::util;
-
         PS4::Loader::stubbed_symbols.push_back(name);
         PS4::Loader::stubbed_symbol_ret_vals.push_back(ret_val);
         const char* str_ptr = PS4::Loader::stubbed_symbols.back().c_str();
         s32* ret_val_ptr = &PS4::Loader::stubbed_symbol_ret_vals.back();
+
+#if defined(__x86_64__) || defined(_M_X64)
+        using namespace Xbyak::util;
 
         auto code = std::make_unique<Xbyak::CodeGenerator>(128);
         
@@ -208,6 +209,9 @@ public:
 
         void* ptr = (void*)code->getCode();
         PS4::Loader::stubbed_symbol_handlers.push_back(std::move(code));
+#else
+        void* ptr = (void*)&PS4::Loader::stubbedSymbol;
+#endif
         addSymbolExport(nid, name, lib, module, ptr);
     }
 

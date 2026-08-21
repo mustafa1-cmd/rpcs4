@@ -4,10 +4,10 @@
 #pragma once
 
 #include <QDialog>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <QHBoxLayout>
 
 // ============================================================================
 // AboutDialog - Modern About dialog for RPCS4
@@ -18,17 +18,17 @@
 //
 
 class AboutDialog : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit AboutDialog(QWidget* parent = nullptr);
-    ~AboutDialog() override;
+  explicit AboutDialog(QWidget *parent = nullptr);
+  ~AboutDialog() override;
 
 private slots:
-    void onOpenGitHub();
-    void onCheckForUpdates();
+  void onOpenGitHub();
+  void onCheckForUpdates();
 
 private:
-    void setupUi();
-    void setupConnections();
+  void setupUi();
+  void setupConnections();
 };

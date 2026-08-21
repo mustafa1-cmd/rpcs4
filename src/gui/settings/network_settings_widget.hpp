@@ -10,18 +10,18 @@ class QLineEdit;
 class QLabel;
 
 class NetworkSettingsWidget : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit NetworkSettingsWidget(QWidget* parent = nullptr);
+  explicit NetworkSettingsWidget(QWidget *parent = nullptr);
 
-    void loadSettings();
-    void saveSettings();
+  void loadSettings();
+  void saveSettings();
 
 private:
-    void setupUi();
+  void setupUi();
 
-    QCheckBox* m_enableNetworkCheck = nullptr;
-    QLineEdit* m_dnsServerEdit = nullptr;
-    QLabel* m_psnStatusLabel = nullptr;
+  QCheckBox *m_enableNetworkCheck = nullptr;
+  QLineEdit *m_dnsServerEdit = nullptr;
+  QLabel *m_psnStatusLabel = nullptr;
 };

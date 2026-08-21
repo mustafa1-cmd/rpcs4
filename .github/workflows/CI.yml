@@ -9,7 +9,7 @@ on:
 jobs:
   build-linux:
     name: Linux (GCC)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,7 +21,7 @@ jobs:
           sudo apt install -y build-essential cmake git pkg-config \
             g++-13 qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 \
             libqt6widgets6 libqt6network6 libvulkan-dev \
-            vulkan-validationlayers-dev spirv-tools glslang-tools \
+            vulkan-utility-libraries-dev spirv-tools glslang-tools \
             libsdl2-dev libxxhash-dev
           sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100
           sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100
@@ -36,7 +36,7 @@ jobs:
 
   build-windows:
     name: Windows (MSVC)
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,15 +48,14 @@ jobs:
           version: '6.5.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_msvc2022_64'
-          modules: 'qtbase,qtnetwork'
+          arch: 'win64_msvc2019_64'
           dir: '${{ github.workspace }}/Qt'
           install-deps: 'true'
 
       - name: Install Vulkan SDK
-        uses: humbletim/install-vulkan-sdk-action@v1.4
+        uses: jakoch/install-vulkan-sdk-action@v1
         with:
-          version: '1.3.280.0'
+          vulkan_version: '1.3.296.0'
 
       - name: Install SDL2 via vcpkg
         run: |
@@ -65,8 +64,8 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64 `
-            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2022_64" `
-            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2019_64" `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
 
       - name: Build
         run: |
@@ -74,7 +73,7 @@ jobs:
 
   build-macos:
     name: macOS (Clang)
-    runs-on: macos-13
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,8 +85,7 @@ jobs:
 
       - name: Configure CMake
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release `
-            -DCMAKE_PREFIX_PATH="$(brew --prefix qt6)"
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt6)"
 
       - name: Build
         run: |

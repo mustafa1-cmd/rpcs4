@@ -11,24 +11,24 @@ class QFormLayout;
 class QGroupBox;
 
 class CpuSettingsWidget : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit CpuSettingsWidget(QWidget* parent = nullptr);
+  explicit CpuSettingsWidget(QWidget *parent = nullptr);
 
-    void loadSettings();
-    void saveSettings();
+  void loadSettings();
+  void saveSettings();
 
 private:
-    void setupUi();
+  void setupUi();
 
-    QFormLayout* m_formLayout = nullptr;
-    QGroupBox* m_advancedGroup = nullptr;
-    QFormLayout* m_advancedFormLayout = nullptr;
+  QFormLayout *m_formLayout = nullptr;
+  QGroupBox *m_advancedGroup = nullptr;
+  QFormLayout *m_advancedFormLayout = nullptr;
 
-    QComboBox* m_cpuBackendCombo = nullptr;
-    QComboBox* m_threadSchedulerCombo = nullptr;
-    QCheckBox* m_fastMemoryCheck = nullptr;
-    QCheckBox* m_threadAffinityCheck = nullptr;
-    QCheckBox* m_unsafeOptimizationsCheck = nullptr;
+  QComboBox *m_cpuBackendCombo = nullptr;
+  QComboBox *m_threadSchedulerCombo = nullptr;
+  QCheckBox *m_fastMemoryCheck = nullptr;
+  QCheckBox *m_threadAffinityCheck = nullptr;
+  QCheckBox *m_unsafeOptimizationsCheck = nullptr;
 };

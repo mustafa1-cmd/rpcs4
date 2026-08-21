@@ -100,6 +100,7 @@ set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}/Dependencies/cpp-httplib
     ${CMAKE_SOURCE_DIR}/Dependencies/asio/asio/include
     ${CMAKE_SOURCE_DIR}/Dependencies/cppco/include
+    ${CMAKE_SOURCE_DIR}/Dependencies/cppco/thirdparty/libco
     ${CMAKE_SOURCE_DIR}/Dependencies/miniz
     ${CMAKE_SOURCE_DIR}/Dependencies/VulkanMemoryAllocator/include
     ${CMAKE_SOURCE_DIR}/Dependencies/glslang

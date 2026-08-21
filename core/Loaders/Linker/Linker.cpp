@@ -27,10 +27,11 @@ void PS4_FUNC unresolvedSymbol(const char* sym_name, const char* lib_name, const
 }
 
 void* generateTrampolineForUnresolvedSymbol(App& app, const std::string& sym_name, const char* lib_name, const char* mod_name) {
-    using namespace Xbyak::util;
-
     app.unresolved_symbols.push_back(sym_name);
     const char* str_ptr = app.unresolved_symbols.back().c_str();
+
+#if defined(__x86_64__) || defined(_M_X64)
+    using namespace Xbyak::util;
 
     auto code = std::make_unique<Xbyak::CodeGenerator>(128);
     
@@ -43,6 +44,9 @@ void* generateTrampolineForUnresolvedSymbol(App& app, const std::string& sym_nam
     void* ptr = (void*)code->getCode();
     app.unresolved_symbol_handlers.push_back(std::move(code));
     return ptr;
+#else
+    return (void*)&unresolvedSymbol;
+#endif
 }
 
 App loadAndLink(const fs::path& path) {
