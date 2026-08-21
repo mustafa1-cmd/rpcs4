@@ -321,7 +321,8 @@ void VulkanRenderer::init() {
     vk::DebugUtilsMessengerCreateInfoEXT debug_utils_messenger_create_info_ext;
     debug_utils_messenger_create_info_ext.messageSeverity = severity_flags;
     debug_utils_messenger_create_info_ext.messageType = message_type_flags;
-    debug_utils_messenger_create_info_ext.pfnUserCallback = &debugCallback;
+    debug_utils_messenger_create_info_ext.pfnUserCallback =
+        reinterpret_cast<PFN_vkDebugUtilsMessengerCallbackEXT>(&debugCallback);
     debug_messenger = instance.createDebugUtilsMessengerEXT(
         debug_utils_messenger_create_info_ext);
   }
@@ -397,7 +398,7 @@ void VulkanRenderer::init() {
                 vk::PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT>()
             .attachmentFeedbackLoopLayout
         //&& features.template
-        //get<vk::PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT>().attachmentFeedbackLoopDynamicState;
+        // get<vk::PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT>().attachmentFeedbackLoopDynamicState;
         && features.template get<vk::PhysicalDeviceRobustness2FeaturesEXT>()
                .nullDescriptor &&
         features.template get<vk::PhysicalDeviceRobustness2FeaturesEXT>()
