@@ -35,8 +35,8 @@
 #include <QWindow>
 
 #ifdef Q_OS_WIN
-#include <shellapi.h>
 #include <windows.h>
+#include <shellapi.h>
 #endif
 
 // ============================================================================
