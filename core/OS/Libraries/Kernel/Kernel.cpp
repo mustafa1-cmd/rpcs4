@@ -44,8 +44,8 @@ MAKE_LOG_FUNCTION(unimpl, unimplemented);
 
 static u64 stack_chk_guard = 0x4452474B43415453; // "STACKGRD"
 static u64 proc_counter_start = 0;
-static char *environment[64];
-static char **kernel_environ;
+static const char *environment[64];
+static const char **kernel_environ;
 
 void init(Module &module) {
   module.addSymbolExport("wtkt-teR1so", "pthread_attr_init", "libkernel",
@@ -313,7 +313,7 @@ void init(Module &module) {
   module.addSymbolExport("vNe1w4diLCs", "__tls_get_addr", "libkernel",
                          "libkernel", (void *)&__tls_get_addr);
   module.addSymbolExport("+2thxYZ4syk", "environ", "libkernel", "libkernel",
-                         (void *)&kernel_environ);
+                         (void *)(uintptr_t)&kernel_environ);
 
   module.addSymbolExport("6c3rCVE-fTU", "_open", "libkernel", "libkernel",
                          (void *)&kernel_open);
