@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
   // Qt needs this to be set before QApplication is created
   QSurfaceFormat surfaceFormat;
   surfaceFormat.setVersion(4, 6);
-  surfaceFormat.setProfile(QSurfaceFormat::VulkanProfile);
+  surfaceFormat.setProfile(QSurfaceFormat::CoreProfile);
   // Do NOT set renderable type to VulkanSurface here - Qt uses OpenGL
   // as the underlying surface for widgets, even when rendering with Vulkan.
   QSurfaceFormat::setDefaultFormat(surfaceFormat);

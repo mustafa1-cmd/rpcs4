@@ -8,6 +8,7 @@
 class QCheckBox;
 class QSpinBox;
 class QLabel;
+class QGroupBox;
 
 class AdvancedSettingsWidget : public QWidget {
   Q_OBJECT

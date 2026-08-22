@@ -4,6 +4,7 @@
 #include "gui/dialogs/firmware_install_dialog.hpp"
 #include "util/config.hpp"
 
+#include <QApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
@@ -389,7 +390,7 @@ QString FirmwareInstallDialog::detectFirmwareVersion(const QString &filename) {
   // PS4_11.02_FW.pkg      -> 11.02
   // FW_11.02.pkg           -> 11.02
 
-  QRegularExpression re1(QStringLiteral("(\d{2})(\d{2})\\.pkg$"),
+  QRegularExpression re1(QStringLiteral("(\\d{2})(\\d{2})\\.pkg$"),
                          QRegularExpression::CaseInsensitiveOption);
   auto match1 = re1.match(filename);
   if (match1.hasMatch()) {
@@ -398,7 +399,7 @@ QString FirmwareInstallDialog::detectFirmwareVersion(const QString &filename) {
     return QStringLiteral("%1.%2").arg(major).arg(minor, 2, 10, QChar('0'));
   }
 
-  QRegularExpression re2(QStringLiteral("(\d+\.\d+)"));
+  QRegularExpression re2(QStringLiteral("(\\d+\\.\\d+)"));
   auto match2 = re2.match(filename);
   if (match2.hasMatch()) {
     return match2.captured(1);

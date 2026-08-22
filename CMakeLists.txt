@@ -92,6 +92,7 @@ endif()
 set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}
     ${CMAKE_SOURCE_DIR}/core
+    ${CMAKE_SOURCE_DIR}/Dependencies
     ${CMAKE_SOURCE_DIR}/Dependencies/CLI11
     ${CMAKE_SOURCE_DIR}/Dependencies/ELFIO
     ${CMAKE_SOURCE_DIR}/Dependencies/TinySHA1
@@ -104,11 +105,17 @@ set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}/Dependencies/miniz
     ${CMAKE_SOURCE_DIR}/Dependencies/VulkanMemoryAllocator/include
     ${CMAKE_SOURCE_DIR}/Dependencies/glslang
+    ${CMAKE_SOURCE_DIR}/Dependencies/glslang/glslang
     ${CMAKE_SOURCE_DIR}/Dependencies/Dolphin
     ${CMAKE_SOURCE_DIR}/Dependencies/zydis/include
+    ${CMAKE_SOURCE_DIR}/Dependencies/zydis/src
     ${CMAKE_SOURCE_DIR}/Dependencies/zydis/dependencies/zycore/include
     ${CMAKE_SOURCE_DIR}/Dependencies/nvidia_aftermath/include
 )
+
+if(WIN32)
+    list(APPEND DEP_INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/Dependencies/pthread-win32)
+endif()
 
 # Filter out non-existent directories to avoid CMake warnings
 set(FILTERED_DEP_INCLUDE_DIRS "")
@@ -118,6 +125,17 @@ foreach(_dir ${DEP_INCLUDE_DIRS})
     endif()
 endforeach()
 set(DEP_INCLUDE_DIRS ${FILTERED_DEP_INCLUDE_DIRS})
+
+# ----------------------------------------------------------------------------
+# Submodule Dependencies
+# ----------------------------------------------------------------------------
+set(ENABLE_GLSLANG_BINARIES OFF CACHE BOOL "" FORCE)
+set(GLSLANG_TESTS OFF CACHE BOOL "" FORCE)
+set(ENABLE_OPT OFF CACHE BOOL "" FORCE)
+find_package(glslang CONFIG QUIET)
+if(NOT glslang_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/Dependencies/glslang/CMakeLists.txt")
+    add_subdirectory(Dependencies/glslang)
+endif()
 
 # ----------------------------------------------------------------------------
 # Core Static Library

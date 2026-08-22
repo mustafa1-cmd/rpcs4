@@ -4,6 +4,7 @@
 #include "gui/dialogs/pkg_install_dialog.hpp"
 #include "util/config.hpp"
 
+#include <QApplication>
 #include <QDataStream>
 #include <QDir>
 #include <QFile>
@@ -13,6 +14,7 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QMessageBox>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QThread>
 #include <QTimer>

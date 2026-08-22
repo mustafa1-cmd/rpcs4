@@ -3,6 +3,12 @@
 
 #include <stdbool.h>
 
+#ifndef __cplusplus
+#ifndef static_assert
+#define static_assert _Static_assert
+#endif
+#endif
+
 #include "types.h"
 
 typedef union {
@@ -17,7 +23,7 @@ typedef union {
 	};
 	uint32_t asuint;
 } GnmDataFormat;
-_Static_assert(sizeof(GnmDataFormat) == 0x4, "");
+static_assert(sizeof(GnmDataFormat) == 0x4, "");
 
 GnmDataFormat gnmDfInitFromFmask(uint32_t numsamples, uint32_t numfrags);
 GnmDataFormat gnmDfInitFromZ(GnmZFormat zfmt);

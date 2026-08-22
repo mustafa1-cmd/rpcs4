@@ -4,6 +4,12 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifndef __cplusplus
+#ifndef static_assert
+#define static_assert _Static_assert
+#endif
+#endif
+
 #include "gnm/dataformat.h"
 #include "gnm/types.h"
 
@@ -38,7 +44,7 @@ typedef struct {
 	uint32_t texcompatible : 1;
 	uint32_t _unused : 19;
 } GpaSurfaceFlags;
-_Static_assert(sizeof(GpaSurfaceFlags) == 0x4, "");
+static_assert(sizeof(GpaSurfaceFlags) == 0x4, "");
 
 typedef struct {
 	GnmTileMode tilemode;

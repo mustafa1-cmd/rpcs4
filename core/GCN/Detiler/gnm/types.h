@@ -4,6 +4,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifndef __cplusplus
+#ifndef static_assert
+#define static_assert _Static_assert
+#endif
+#endif
+
 #define GNM_INDIRECT_BUFFER_MAX_BYTESIZE 0x3ffffc
 #define GNM_ALIGNMENT_BUFFER_BYTES 4
 #define GNM_ALIGNMENT_SHADER_BYTES 256
@@ -185,7 +191,7 @@ typedef struct {
 	int32_t vertexOffset;
 	uint32_t firstInstance;
 } GnmDrawIndexedIndirectArgs;
-_Static_assert(sizeof(GnmDrawIndexedIndirectArgs) == 0x14, "");
+static_assert(sizeof(GnmDrawIndexedIndirectArgs) == 0x14, "");
 
 typedef struct {
 	uint32_t vertexCount;
@@ -193,13 +199,13 @@ typedef struct {
 	uint32_t firstVertex;
 	uint32_t firstInstance;
 } GnmDrawIndirectArgs;
-_Static_assert(sizeof(GnmDrawIndirectArgs) == 0x10, "");
+static_assert(sizeof(GnmDrawIndirectArgs) == 0x10, "");
 
 typedef struct {
 	uint32_t rendertargetsliceoffset : 3;
 	uint32_t _unused : 29;
 } GnmDrawModifier;
-_Static_assert(sizeof(GnmDrawModifier) == 0x4, "");
+static_assert(sizeof(GnmDrawModifier) == 0x4, "");
 
 typedef enum {
 	GNM_EMBEDDED_VSH_FULLSCREEN = 0,

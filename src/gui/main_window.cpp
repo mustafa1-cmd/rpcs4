@@ -394,9 +394,11 @@ void MainWindow::setupMenuBar() {
 
   utilMenu->addSeparator();
 
-  auto *actUpdates = utilMenu->addAction(QStringLiteral("Check for Updates"));
-  actUpdates->setStatusTip(QStringLiteral("Check for newer versions of RPCS4"));
-  connect(actUpdates, &QAction::triggered, this,
+  auto *actCheckUpdates =
+      utilMenu->addAction(QStringLiteral("Check for Updates"));
+  actCheckUpdates->setStatusTip(
+      QStringLiteral("Check for newer versions of RPCS4"));
+  connect(actCheckUpdates, &QAction::triggered, this,
           &MainWindow::onCheckForUpdates);
 
   // ------------------------------------------------------------------
@@ -923,7 +925,10 @@ void MainWindow::onToggleHiddenGames(bool checked) {
 }
 
 void MainWindow::onToggleToolbar(bool checked) {
-  toolBar()->setVisible(checked);
+  auto *tb = findChild<QToolBar *>(QStringLiteral("mainToolBar"));
+  if (tb) {
+    tb->setVisible(checked);
+  }
   EmuSettings::instance().setShowToolbar(checked);
   EmuSettings::instance().save();
 }
