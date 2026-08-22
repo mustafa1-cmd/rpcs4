@@ -244,6 +244,8 @@ if(WIN32)
         NOMINMAX
         WIN32_LEAN_AND_MEAN
         _CRT_SECURE_NO_WARNINGS
+        ZYDIS_STATIC_BUILD
+        ZYCORE_STATIC_BUILD
     )
 endif()
 

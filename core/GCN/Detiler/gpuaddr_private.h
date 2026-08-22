@@ -24,10 +24,10 @@ static const uint32_t CmaskElemBits = 4;  ///< Number of bits for CMASK element
 static const uint32_t HtileCacheBits =
     16384;  ///< Number of bits for HTILE cache 512*32
 
-static const uint32_t MicroTilePixels = MicroTileWidth * MicroTileHeight;
+#define MicroTilePixels (MicroTileWidth * MicroTileHeight)
 
 static const uint32_t Block64K = 0x10000;
-static const uint32_t PrtTileSize = Block64K;
+#define PrtTileSize Block64K
 
 static const uint32_t PIPE_INTERLEAVE_BYTES = 256;
 static const uint32_t BANK_INTERLEAVE = 1;
