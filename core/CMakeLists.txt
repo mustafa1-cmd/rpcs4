@@ -40,7 +40,7 @@ file(GLOB CORE_GCN_DETILER_GNM_C_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/GCN/Detiler
 
 # Dependency sources
 file(GLOB DEP_PTHREAD_WIN32_SOURCES
-    ${CMAKE_SOURCE_DIR}/Dependencies/pthread-win32/pthread.c
+    ${CMAKE_SOURCE_DIR}/Dependencies/pthread-win32/pthread-JMP.c
 )
 file(GLOB DEP_XXHASH_SOURCES ${CMAKE_SOURCE_DIR}/Dependencies/xxHash/xxhash.c)
 file(GLOB DEP_MINIZ_SOURCES
@@ -252,6 +252,9 @@ if(WIN32)
         ZYDIS_STATIC_BUILD
         ZYCORE_STATIC_BUILD
         PTW32_STATIC_LIB
+        PTW32_BUILD
+        PTW32_ARCHAMD64
+        HAVE_CONFIG_H
     )
 endif()
 
