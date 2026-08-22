@@ -43,7 +43,7 @@ void getVulkanImageInfoForTSharp(TSharp *tsharp, TrackedTexture **out_info,
   const bool is_3d = tsharp->type == 10; // COLOR 3D
   u32 width = tsharp->width + 1;
   u32 height = tsharp->height + 1;
-  const u32 depth = is_3d ? std::max(tsharp->depth + 1, 1) : 1;
+  const u32 depth = is_3d ? std::max<u32>(tsharp->depth + 1, 1u) : 1u;
   u32 pitch = tsharp->pitch + 1;
   // if (tsharp->pow2pad)
   //     pitch = std::bit_ceil(pitch);

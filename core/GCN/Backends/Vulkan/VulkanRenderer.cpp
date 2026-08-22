@@ -322,7 +322,7 @@ void VulkanRenderer::init() {
     debug_utils_messenger_create_info_ext.messageSeverity = severity_flags;
     debug_utils_messenger_create_info_ext.messageType = message_type_flags;
     debug_utils_messenger_create_info_ext.pfnUserCallback =
-        reinterpret_cast<PFN_vkDebugUtilsMessengerCallbackEXT>(&debugCallback);
+        (PFN_vkDebugUtilsMessengerCallbackEXT)&debugCallback;
     debug_messenger = instance.createDebugUtilsMessengerEXT(
         debug_utils_messenger_create_info_ext);
   }

@@ -113,6 +113,10 @@ set(DEP_INCLUDE_DIRS
     ${CMAKE_SOURCE_DIR}/Dependencies/nvidia_aftermath/include
 )
 
+if(WIN32)
+    list(APPEND DEP_INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/Dependencies/pthread-win32)
+endif()
+
 # Filter out non-existent directories to avoid CMake warnings
 set(FILTERED_DEP_INCLUDE_DIRS "")
 foreach(_dir ${DEP_INCLUDE_DIRS})
