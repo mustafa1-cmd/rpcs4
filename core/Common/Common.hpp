@@ -53,6 +53,10 @@ namespace fs = std::filesystem;
 #define PS4_FUNC
 #endif
 
+#if defined(_MSC_VER) && !defined(__PRETTY_FUNCTION__)
+#define __PRETTY_FUNCTION__ __FUNCSIG__
+#endif
+
 #define PTHREAD_CHECK_RESULT(res)                                              \
   if (res)                                                                     \
     Helpers::panic("%s: pthread result check failed\n", __PRETTY_FUNCTION__);

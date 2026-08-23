@@ -131,8 +131,8 @@ void getVulkanImageInfoForTSharp(TSharp *tsharp, TrackedTexture **out_info,
       if (!Configuration::disable_gnmdetiler_texture_size) {
         for (int slice = 0; slice < tex_info.numslices; slice++) {
           for (int mip = 0; mip < tex_info.nummips; mip++) {
-            size_t tmp = 0;
-            size_t tmp2 = 0;
+            u64 tmp = 0;
+            u64 tmp2 = 0;
             gpaComputeSurfaceSizeOffset(&tmp, &tmp2, &tex_info, mip, slice);
             in_size += tmp;
             // in_size += tmp2;

@@ -68,21 +68,21 @@ vk::WriteDescriptorSet gds_descriptor_set_write;
 const std::vector<char const *> validation_layers = {
     "VK_LAYER_KHRONOS_validation"};
 
-static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
-    VkDebugUtilsMessageSeverityFlagBitsEXT severity,
-    VkDebugUtilsMessageTypeFlagsEXT type,
-    const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData, void *) {
-  if (severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT ||
-      severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT
+static VKAPI_ATTR vk::Bool32 VKAPI_CALL debugCallback(
+    vk::DebugUtilsMessageSeverityFlagBitsEXT severity,
+    vk::DebugUtilsMessageTypeFlagsEXT type,
+    const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData, void *) {
+  if (severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eError ||
+      severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning
 #ifdef ENABLE_DEBUG_PRINTF
-      || severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT
+      || severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eInfo
 #endif
   ) {
-    std::cerr << "validation layer: type " << type
+    std::cerr << "validation layer: type " << vk::to_string(type)
               << " msg: " << pCallbackData->pMessage << std::endl;
   }
 
-  return VK_FALSE;
+  return vk::False;
 }
 
 static u32 chooseSwapMinImageCount(
@@ -322,7 +322,7 @@ void VulkanRenderer::init() {
     debug_utils_messenger_create_info_ext.messageSeverity = severity_flags;
     debug_utils_messenger_create_info_ext.messageType = message_type_flags;
     debug_utils_messenger_create_info_ext.pfnUserCallback =
-        (PFN_vkDebugUtilsMessengerCallbackEXT)&debugCallback;
+        reinterpret_cast<PFN_vkDebugUtilsMessengerCallbackEXT>(debugCallback);
     debug_messenger = instance.createDebugUtilsMessengerEXT(
         debug_utils_messenger_create_info_ext);
   }
