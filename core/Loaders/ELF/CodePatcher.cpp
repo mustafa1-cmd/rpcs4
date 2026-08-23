@@ -3,7 +3,10 @@
 #include <Logger.hpp>
 #include <OS/Thread.hpp>
 #include <Zydis/Zydis.h>
+
+#if defined(__x86_64__) || defined(_M_X64)
 #include <xbyak/xbyak.h>
+#endif
 
 #ifdef _WIN32
 #define NOMINMAX

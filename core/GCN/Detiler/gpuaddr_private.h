@@ -8,29 +8,22 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Common constants
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-static const uint32_t MicroTileWidth =
-    8;	///< Micro tile width, for 1D and 2D tiling
-static const uint32_t MicroTileHeight =
-    8;	///< Micro tile height, for 1D and 2D tiling
-static const uint32_t ThickTileThickness =
-    4;	///< Micro tile thickness, for THICK modes
-static const uint32_t XThickTileThickness =
-    8;	///< Extra thick tiling thickness
-static const uint32_t PowerSaveTileBytes =
-    64;	 ///< Nuber of bytes per tile for power save 64
-static const uint32_t CmaskCacheBits =
-    1024;				  ///< Number of bits for CMASK cache
-static const uint32_t CmaskElemBits = 4;  ///< Number of bits for CMASK element
-static const uint32_t HtileCacheBits =
-    16384;  ///< Number of bits for HTILE cache 512*32
+#define MicroTileWidth 8
+#define MicroTileHeight 8
+#define ThickTileThickness 4
+#define XThickTileThickness 8
+#define PowerSaveTileBytes 64
+#define CmaskCacheBits 1024
+#define CmaskElemBits 4
+#define HtileCacheBits 16384
 
 #define MicroTilePixels (MicroTileWidth * MicroTileHeight)
 
-static const uint32_t Block64K = 0x10000;
+#define Block64K 0x10000
 #define PrtTileSize Block64K
 
-static const uint32_t PIPE_INTERLEAVE_BYTES = 256;
-static const uint32_t BANK_INTERLEAVE = 1;
+#define PIPE_INTERLEAVE_BYTES 256
+#define BANK_INTERLEAVE 1
 
 #define BLOCK_SIZE 4
 #define MICROTILE_SIZE 8
