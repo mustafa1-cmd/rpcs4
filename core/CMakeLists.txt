@@ -209,8 +209,10 @@ target_link_libraries(rpcs4_core PRIVATE
     Qt6::Core
 )
 
-if(UNIX)
+if(UNIX AND NOT APPLE)
     target_link_libraries(rpcs4_core PUBLIC Threads::Threads dl rt)
+elseif(APPLE)
+    target_link_libraries(rpcs4_core PUBLIC Threads::Threads dl)
 endif()
 
 if(WIN32)

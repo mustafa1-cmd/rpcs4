@@ -73,7 +73,7 @@ jobs:
 
   build-macos:
     name: macOS (Clang)
-    runs-on: macos-14
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,11 +81,11 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install cmake qt6 vulkan-loader sdl2 xxhash
+          brew install cmake qt6 vulkan-headers vulkan-loader sdl2 xxhash
 
       - name: Configure CMake
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt6)"
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt6);$(brew --prefix)"
 
       - name: Build
         run: |
