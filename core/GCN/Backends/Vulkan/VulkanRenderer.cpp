@@ -292,11 +292,26 @@ void VulkanRenderer::init() {
   layer_settings.pNext = &validation_features;
 #endif
 
+#ifdef __APPLE__
+  if (std::ranges::any_of(extension_properties, [](auto const &ext) {
+        return strcmp(ext.extensionName, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME) == 0;
+      })) {
+    required_exts.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
+  }
+#endif
+
   vk::InstanceCreateInfo create_info;
 #ifndef ENABLE_DEBUG_PRINTF
   create_info.pNext = enable_validation_layers ? &validation_features : nullptr;
 #else
   create_info.pNext = enable_validation_layers ? &layer_settings : nullptr;
+#endif
+#ifdef __APPLE__
+  if (std::ranges::any_of(required_exts, [](auto const &ext) {
+        return strcmp(ext, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME) == 0;
+      })) {
+    create_info.flags |= vk::InstanceCreateFlagBits::eEnumeratePortabilityKHR;
+  }
 #endif
   create_info.pApplicationInfo = &app_info;
   create_info.enabledLayerCount = static_cast<u32>(required_layers.size());
@@ -353,6 +368,18 @@ void VulkanRenderer::init() {
 
     // Check if all required device extensions are available
     auto available_device_exts = device.enumerateDeviceExtensionProperties();
+#ifdef __APPLE__
+    for (const auto &ext : available_device_exts) {
+      if (strcmp(ext.extensionName, "VK_KHR_portability_subset") == 0) {
+        if (std::ranges::none_of(required_device_exts, [](const char *name) {
+              return strcmp(name, "VK_KHR_portability_subset") == 0;
+            })) {
+          required_device_exts.push_back("VK_KHR_portability_subset");
+        }
+        break;
+      }
+    }
+#endif
     bool supports_all_required_exts = std::ranges::all_of(
         required_device_exts,
         [&available_device_exts](auto const &required_device_exts) {

@@ -81,7 +81,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install cmake qt6 vulkan-headers vulkan-loader sdl2 xxhash
+          brew install cmake qt6 vulkan-headers vulkan-loader molten-vk sdl2 xxhash
 
       - name: Configure CMake
         run: |
