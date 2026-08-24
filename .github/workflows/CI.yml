@@ -71,26 +71,6 @@ jobs:
         run: |
           cmake --build build --parallel --config Release
 
-  build-macos:
-    name: macOS (Clang)
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Install dependencies
-        run: |
-          brew install cmake qt6 vulkan-headers vulkan-loader molten-vk sdl2 xxhash
-
-      - name: Configure CMake
-        run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt6);$(brew --prefix)"
-
-      - name: Build
-        run: |
-          cmake --build build --parallel $(sysctl -n hw.ncpu)
-
   clang-format:
     name: Format Check
     runs-on: ubuntu-latest
