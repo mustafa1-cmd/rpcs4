@@ -37,13 +37,21 @@ void init() {
                : "r"(_tls_index)
                :);
 #elif defined(__linux__)
+#if defined(__aarch64__)
+  tls_ptr = __builtin_thread_pointer();
+#else
   // On Linux x86-64, the TLS pointer for the current module can be
   // obtained via __tls_get_addr. The _tls_index is the module index.
   // For the main executable (index 0), the TLS base is at fs:0x0 area.
   asm volatile("movq %%fs:0x0, %0\n\t" : "=r"(tls_ptr) : : "memory");
+#endif
 #elif defined(__APPLE__)
+#if defined(__aarch64__)
+  tls_ptr = __builtin_thread_pointer();
+#else
   // macOS x86_64 uses gs:0x0 for the TLS pointer similarly.
   asm volatile("movq %%gs:0x0, %0\n\t" : "=r"(tls_ptr) : : "memory");
+#endif
 #else
   Helpers::panic("Unsupported platform for TLS initialization\n");
 #endif

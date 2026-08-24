@@ -68,21 +68,21 @@ vk::WriteDescriptorSet gds_descriptor_set_write;
 const std::vector<char const *> validation_layers = {
     "VK_LAYER_KHRONOS_validation"};
 
-static VKAPI_ATTR vk::Bool32 VKAPI_CALL debugCallback(
-    vk::DebugUtilsMessageSeverityFlagBitsEXT severity,
-    vk::DebugUtilsMessageTypeFlagsEXT type,
-    const vk::DebugUtilsMessengerCallbackDataEXT *pCallbackData, void *) {
-  if (severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eError ||
-      severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning
+static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
+    VkDebugUtilsMessageSeverityFlagBitsEXT severity,
+    VkDebugUtilsMessageTypeFlagsEXT type,
+    const VkDebugUtilsMessengerCallbackDataEXT *pCallbackData, void *) {
+  if (severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT ||
+      severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT
 #ifdef ENABLE_DEBUG_PRINTF
-      || severity == vk::DebugUtilsMessageSeverityFlagBitsEXT::eInfo
+      || severity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT
 #endif
   ) {
-    std::cerr << "validation layer: type " << vk::to_string(type)
+    std::cerr << "validation layer: type " << type
               << " msg: " << pCallbackData->pMessage << std::endl;
   }
 
-  return vk::False;
+  return VK_FALSE;
 }
 
 static u32 chooseSwapMinImageCount(
@@ -292,11 +292,26 @@ void VulkanRenderer::init() {
   layer_settings.pNext = &validation_features;
 #endif
 
+#ifdef __APPLE__
+  if (std::ranges::any_of(extension_properties, [](auto const &ext) {
+        return strcmp(ext.extensionName, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME) == 0;
+      })) {
+    required_exts.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
+  }
+#endif
+
   vk::InstanceCreateInfo create_info;
 #ifndef ENABLE_DEBUG_PRINTF
   create_info.pNext = enable_validation_layers ? &validation_features : nullptr;
 #else
   create_info.pNext = enable_validation_layers ? &layer_settings : nullptr;
+#endif
+#ifdef __APPLE__
+  if (std::ranges::any_of(required_exts, [](auto const &ext) {
+        return strcmp(ext, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME) == 0;
+      })) {
+    create_info.flags |= vk::InstanceCreateFlagBits::eEnumeratePortabilityKHR;
+  }
 #endif
   create_info.pApplicationInfo = &app_info;
   create_info.enabledLayerCount = static_cast<u32>(required_layers.size());
@@ -321,8 +336,7 @@ void VulkanRenderer::init() {
     vk::DebugUtilsMessengerCreateInfoEXT debug_utils_messenger_create_info_ext;
     debug_utils_messenger_create_info_ext.messageSeverity = severity_flags;
     debug_utils_messenger_create_info_ext.messageType = message_type_flags;
-    debug_utils_messenger_create_info_ext.pfnUserCallback =
-        reinterpret_cast<PFN_vkDebugUtilsMessengerCallbackEXT>(debugCallback);
+    debug_utils_messenger_create_info_ext.pfnUserCallback = debugCallback;
     debug_messenger = instance.createDebugUtilsMessengerEXT(
         debug_utils_messenger_create_info_ext);
   }
@@ -354,6 +368,18 @@ void VulkanRenderer::init() {
 
     // Check if all required device extensions are available
     auto available_device_exts = device.enumerateDeviceExtensionProperties();
+#ifdef __APPLE__
+    for (const auto &ext : available_device_exts) {
+      if (strcmp(ext.extensionName, "VK_KHR_portability_subset") == 0) {
+        if (std::ranges::none_of(required_device_exts, [](const char *name) {
+              return strcmp(name, "VK_KHR_portability_subset") == 0;
+            })) {
+          required_device_exts.push_back("VK_KHR_portability_subset");
+        }
+        break;
+      }
+    }
+#endif
     bool supports_all_required_exts = std::ranges::all_of(
         required_device_exts,
         [&available_device_exts](auto const &required_device_exts) {

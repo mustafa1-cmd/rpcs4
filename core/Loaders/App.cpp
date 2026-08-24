@@ -85,7 +85,7 @@ initAndJumpToEntry(std::deque<std::shared_ptr<Module>> *modules) {
 
   params.entry = (*modules)[0]->entry;
 
-#if defined(_MSC_VER)
+#if defined(_MSC_VER) || defined(__aarch64__)
   typedef void(PS4_FUNC * EntryFunc)(Params *, void (*)());
   ((EntryFunc)params.entry)(&params, exitFunc);
 #else

@@ -181,8 +181,10 @@ if(WIN32)
     target_link_libraries(rpcs4 PRIVATE Ws2_32)
 endif()
 
-if(UNIX)
+if(UNIX AND NOT APPLE)
     target_link_libraries(rpcs4 PRIVATE Threads::Threads dl rt)
+elseif(APPLE)
+    target_link_libraries(rpcs4 PRIVATE Threads::Threads dl)
 endif()
 
 # Compiler flags
