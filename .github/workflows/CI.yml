@@ -34,6 +34,12 @@ jobs:
         run: |
           cmake --build build --parallel $(nproc)
 
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpcs4-linux
+          path: build/rpcs4
+
   build-windows:
     name: Windows (MSVC)
     runs-on: windows-2022
@@ -70,6 +76,14 @@ jobs:
       - name: Build
         run: |
           cmake --build build --parallel --config Release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpcs4-windows
+          path: |
+            build/bin/Release/rpcs4.exe
+            build/bin/rpcs4.exe
 
   clang-format:
     name: Format Check
