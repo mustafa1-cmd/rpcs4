@@ -65,11 +65,11 @@ message(STATUS "Vulkan found: ${Vulkan_INCLUDE_DIRS}")
 # Try pkg-config first, fall back to find_package
 find_package(PkgConfig QUIET)
 if(PkgConfig_FOUND)
-    pkg_check_modules(SDL2 QUIET sdl2)
+    pkg_check_modules(SDL2 QUIET sdl2>=2.0.14)
 endif()
 if(NOT SDL2_FOUND)
     # Prefer the imported target exported by vcpkg on Windows.
-    find_package(SDL2 CONFIG QUIET)
+    find_package(SDL2 2.0.14 CONFIG QUIET)
     if(SDL2_FOUND)
         if(TARGET SDL2::SDL2)
             set(SDL2_LIBRARIES SDL2::SDL2)
@@ -79,7 +79,7 @@ if(NOT SDL2_FOUND)
     endif()
 endif()
 if(NOT SDL2_FOUND)
-    message(WARNING "SDL2 not found. Audio/input functionality may be limited.")
+    message(FATAL_ERROR "SDL2 >= 2.0.14 is required for DualSense HIDAPI, controller sensors, and audio support.")
 endif()
 
 # ----------------------------------------------------------------------------
