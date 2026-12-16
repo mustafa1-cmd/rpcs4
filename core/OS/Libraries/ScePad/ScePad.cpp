@@ -38,11 +38,11 @@ SDL_GameController* findController() {
 
         SDL_GameController* candidate = SDL_GameControllerOpen(i);
         if (candidate) {
-            log("Opened controller: %s\\n", SDL_GameControllerName(candidate));
+            log("Opened controller: %s\n", SDL_GameControllerName(candidate));
             return candidate;
         }
 
-        log("Could not open controller %d: %s\\n", i, SDL_GetError());
+        log("Could not open controller %d: %s\n", i, SDL_GetError());
     }
 
     return nullptr;
@@ -50,7 +50,7 @@ SDL_GameController* findController() {
 
 void refreshController() {
     if (controller && !SDL_GameControllerGetAttached(controller)) {
-        log("Controller disconnected\\n");
+        log("Controller disconnected\n");
         SDL_GameControllerClose(controller);
         controller = nullptr;
     }
@@ -171,7 +171,7 @@ s32 PS4_FUNC scePadInit() {
 
     if ((SDL_WasInit(SDL_INIT_GAMECONTROLLER) & SDL_INIT_GAMECONTROLLER) == 0) {
         if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0) {
-            log("SDL game controller initialization failed: %s\\n",
+            log("SDL game controller initialization failed: %s\n",
                 SDL_GetError());
         }
     }
