@@ -24,7 +24,7 @@
 | C++ Compiler | C++23 support | Yes | MSVC 2022 17.5+, GCC 13+, Clang 16+ |
 | Qt6 | 6.5 | Yes | Core, Widgets, Gui, Network, and LinguistTools (Qt Tools) modules |
 | Vulkan SDK | 1.2 | Yes | Headers and loader |
-| SDL2 | 2.28 | Recommended | Audio and input |
+| SDL2 | 2.0.14+ | Required | Audio, controller input, and DualSense HIDAPI |
 | Git | 2.0 | Yes | For submodules |
 
 ### Windows
