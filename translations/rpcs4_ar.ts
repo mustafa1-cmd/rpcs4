@@ -1332,10 +1332,6 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
       <translation>مجلد ملفات النظام الإضافية.</translation>
     </message>
     <message>
-      <source></source>
-      <translation></translation>
-    </message>
-    <message>
       <source>Directory containing additional system modules (.sprx files).</source>
       <translation>المجلد الذي يحتوي على وحدات النظام الإضافية (.sprx).</translation>
     </message>
