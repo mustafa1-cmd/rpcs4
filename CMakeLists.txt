@@ -79,7 +79,7 @@ if(NOT SDL2_FOUND)
     endif()
 endif()
 if(NOT SDL2_FOUND)
-    message(FATAL_ERROR "SDL2 >= 2.0.14 is required for DualSense HIDAPI, controller sensors, and audio support.")
+    message(FATAL_ERROR "SDL2 >= 2.0.14 is required for DualSense HIDAPI support and audio support.")
 endif()
 
 # ----------------------------------------------------------------------------
