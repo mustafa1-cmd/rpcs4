@@ -38,7 +38,7 @@ Name: "{autoprograms}\RPCS4"; Filename: "{app}\rpcs4.exe"
 Name: "{autodesktop}\RPCS4"; Filename: "{app}\rpcs4.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Microsoft Visual C++ Runtime..."; Flags: waituntilterminated skipifsilent; Check: not IsVCRedistInstalled
+Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Microsoft Visual C++ Runtime..."; Flags: waituntilterminated; Check: not IsVCRedistInstalled
 Filename: "{app}\rpcs4.exe"; Description: "Launch RPCS4"; Flags: postinstall nowait skipifsilent
 
 [Code]
