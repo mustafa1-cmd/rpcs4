@@ -185,6 +185,8 @@ s32 PS4_FUNC scePadInit() {
     // Prefer SDL's native HIDAPI path for the PS5 DualSense on Windows.
     // This hint is harmless on older SDL builds that do not implement it.
     SDL_SetHint("SDL_JOYSTICK_HIDAPI_PS5", "1");
+    // Enable extended Bluetooth reports so DualSense rumble is available.
+    SDL_SetHint("SDL_JOYSTICK_HIDAPI_PS5_RUMBLE", "1");
 
     if ((SDL_WasInit(SDL_INIT_GAMECONTROLLER) & SDL_INIT_GAMECONTROLLER) == 0) {
         if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0) {
