@@ -5,6 +5,9 @@ on:
     branches:
       - master
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 jobs:
   build-linux:
@@ -22,7 +25,7 @@ jobs:
             g++-13 qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 \
             libqt6widgets6 libqt6network6 libvulkan-dev \
             vulkan-utility-libraries-dev spirv-tools glslang-tools \
-            libsdl2-dev libxxhash-dev
+            libsdl2-dev libxxhash-dev qt6-tools-dev qt6-tools-dev-tools
           sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100
           sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100
 
@@ -51,10 +54,11 @@ jobs:
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.5.3'
+          version: '6.8.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_msvc2019_64'
+          arch: 'win64_msvc2022_64'
+          modules: 'qttools'
           dir: '${{ github.workspace }}/Qt'
           install-deps: 'true'
 
@@ -70,20 +74,76 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64 `
-            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.5.3/msvc2019_64" `
+            -DCMAKE_PREFIX_PATH="${{ github.workspace }}/Qt/6.8.3/msvc2022_64" `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
 
       - name: Build
         run: |
           cmake --build build --parallel --config Release
 
-      - name: Upload Artifact
+      - name: Stage Windows runtime dependencies
+        shell: pwsh
+        run: |
+          $stage = Join-Path $PWD "stage"
+          $dist = Join-Path $PWD "dist"
+          New-Item -ItemType Directory -Force -Path $stage, $dist | Out-Null
+
+          cmake --install build --config Release --prefix $stage
+
+          $exe = Join-Path $stage "bin/rpcs4.exe"
+          if (!(Test-Path $exe)) {
+            $exe = Join-Path $stage "bin/Release/rpcs4.exe"
+          }
+          if (!(Test-Path $exe)) {
+            throw "The Release executable was not found after cmake --install."
+          }
+
+          $qtBin = "${{ github.workspace }}/Qt/6.8.3/msvc2022_64/bin"
+          & (Join-Path $qtBin "windeployqt.exe") --release --no-compiler-runtime --dir (Split-Path $exe) $exe
+          if ($LASTEXITCODE -ne 0) {
+            throw "windeployqt failed with exit code $LASTEXITCODE."
+          }
+
+          $sdlDll = Join-Path $env:VCPKG_INSTALLATION_ROOT "installed/x64-windows/bin/SDL2.dll"
+          if (!(Test-Path $sdlDll)) {
+            throw "SDL2.dll was not found at $sdlDll. The Windows package must include SDL2."
+          }
+          Copy-Item $sdlDll (Join-Path (Split-Path $exe) "SDL2.dll") -Force
+
+          $vcRedist = Join-Path $stage "vc_redist.x64.exe"
+          Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile $vcRedist
+          Copy-Item $vcRedist (Join-Path (Split-Path $exe) "vc_redist.x64.exe") -Force
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6/ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            throw "Inno Setup compiler was not installed."
+          }
+          & $iscc "packaging/windows/RPCS4.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE."
+          }
+
+          Compress-Archive -Path "stage/bin/*" -DestinationPath "dist/RPCS4-Windows-x64-Portable.zip" -Force
+
+      - name: Upload Windows packages
         uses: actions/upload-artifact@v4
         with:
-          name: rpcs4-windows
+          name: rpcs4-windows-x64
           path: |
-            build/bin/Release/rpcs4.exe
-            build/bin/rpcs4.exe
+            dist/RPCS4-Setup-x64.exe
+            dist/RPCS4-Windows-x64-Portable.zip
+
+      - name: Attach packages to tagged release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/RPCS4-Setup-x64.exe
+            dist/RPCS4-Windows-x64-Portable.zip
 
   clang-format:
     name: Format Check
