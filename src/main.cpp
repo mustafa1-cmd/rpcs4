@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "gui/main_window.hpp"
+#include "util/config.hpp"
 #include <QApplication>
 #include <QLocale>
 #include <QSurfaceFormat>
@@ -28,6 +29,7 @@ int main(int argc, char *argv[]) {
 
   // Load Arabic before constructing widgets so their initial text is translated.
   QTranslator translator;
+  app.setLayoutDirection(Qt::LeftToRight);
   if (EmuSettings::instance().uiLanguage() == QStringLiteral("ar")) {
     if (translator.load(QStringLiteral(":/i18n/rpcs4_ar.qm"))) {
       app.installTranslator(&translator);
