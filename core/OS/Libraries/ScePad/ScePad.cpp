@@ -41,12 +41,12 @@ SDL_GameController* findController() {
 
         SDL_GameController* candidate = SDL_GameControllerOpen(i);
         if (!candidate) {
-            log("Could not open controller %d: %s\\n", i, SDL_GetError());
+            log("Could not open controller %d: %s\n", i, SDL_GetError());
             continue;
         }
 
         if (SDL_GameControllerGetType(candidate) == SDL_CONTROLLER_TYPE_PS5) {
-            log("DualSense controller detected: %s\\n",
+            log("DualSense controller detected: %s\n",
                 SDL_GameControllerName(candidate));
             if (fallback)
                 SDL_GameControllerClose(fallback);
@@ -60,9 +60,20 @@ SDL_GameController* findController() {
     }
 
     if (fallback)
-        log("Using compatible controller: %s\\n",
+        log("Using compatible controller: %s\n",
             SDL_GameControllerName(fallback));
     return fallback;
+}
+
+void refreshController() {
+    if (controller && !SDL_GameControllerGetAttached(controller)) {
+        log("Controller disconnected\n");
+        SDL_GameControllerClose(controller);
+        controller = nullptr;
+    }
+
+    if (!controller)
+        controller = findController();
 }
 
 void clearState() {
