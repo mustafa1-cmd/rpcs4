@@ -1105,6 +1105,10 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
       <translation>DNS</translation>
     </message>
     <message>
+      <source>8.8.8.8</source>
+      <translation>8.8.8.8</translation>
+    </message>
+    <message>
       <source>DNS Server:</source>
       <translation>خادم DNS:</translation>
     </message>
