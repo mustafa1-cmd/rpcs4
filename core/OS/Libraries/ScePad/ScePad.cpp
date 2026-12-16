@@ -31,32 +31,38 @@ void init(Module& module) {
 ScePadData pad_state;
 
 SDL_GameController* findController() {
+    SDL_GameController* fallback = nullptr;
     const int joystickCount = SDL_NumJoysticks();
+
+    // Prefer the native PS5 mapping when a DualSense is connected.
     for (int i = 0; i < joystickCount; ++i) {
         if (!SDL_IsGameController(i))
             continue;
 
         SDL_GameController* candidate = SDL_GameControllerOpen(i);
-        if (candidate) {
-            log("Opened controller: %s\n", SDL_GameControllerName(candidate));
+        if (!candidate) {
+            log("Could not open controller %d: %s\\n", i, SDL_GetError());
+            continue;
+        }
+
+        if (SDL_GameControllerGetType(candidate) == SDL_CONTROLLER_TYPE_PS5) {
+            log("DualSense controller detected: %s\\n",
+                SDL_GameControllerName(candidate));
+            if (fallback)
+                SDL_GameControllerClose(fallback);
             return candidate;
         }
 
-        log("Could not open controller %d: %s\n", i, SDL_GetError());
+        if (!fallback)
+            fallback = candidate;
+        else
+            SDL_GameControllerClose(candidate);
     }
 
-    return nullptr;
-}
-
-void refreshController() {
-    if (controller && !SDL_GameControllerGetAttached(controller)) {
-        log("Controller disconnected\n");
-        SDL_GameControllerClose(controller);
-        controller = nullptr;
-    }
-
-    if (!controller)
-        controller = findController();
+    if (fallback)
+        log("Using compatible controller: %s\\n",
+            SDL_GameControllerName(fallback));
+    return fallback;
 }
 
 void clearState() {
