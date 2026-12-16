@@ -86,6 +86,23 @@ jobs:
           Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile $vcRedist
           Copy-Item $vcRedist (Join-Path (Split-Path $exe) "vc_redist.x64.exe") -Force
 
+          @"
+          RPCS4 - Windows x64
+          -------------------
+
+          This folder is the portable RPCS4 build.
+
+          First run vc_redist.x64.exe if the Microsoft Visual C++ runtime is not
+          already installed on this PC.
+
+          Install or update your graphics driver with Vulkan support before
+          launching the emulator. Vulkan runtime components are supplied by
+          the graphics driver, not copied from another PC.
+
+          DualSense controllers are detected through SDL. Connect the controller
+          over USB or Bluetooth before starting a game.
+          "@ | Set-Content -Path (Join-Path (Split-Path $exe) "README-Windows.txt") -Encoding utf8
+
       - name: Build Windows installer
         shell: pwsh
         run: |
