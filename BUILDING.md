@@ -147,6 +147,8 @@ The resulting executable will be at:
 - **macOS:** `build/rpcs4.app/Contents/MacOS/rpcs4` (if bundled) or `build/rpcs4`
 
 
+On Windows, install SDL2 with `vcpkg install sdl2:x64-windows` (SDL2 2.0.14 or newer is required).
+
 ## Windows release packages
 
 The GitHub Actions workflow builds the 64-bit Windows Release configuration with MSVC 2022. It stages the Qt runtime with `windeployqt`, includes `SDL2.dll`, and packages the official Microsoft Visual C++ Redistributable installer.
