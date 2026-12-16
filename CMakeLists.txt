@@ -50,7 +50,7 @@ endif()
 # ----------------------------------------------------------------------------
 # Find Qt6
 # ----------------------------------------------------------------------------
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Network LinguistTools)
 message(STATUS "Qt6 found: ${Qt6_DIR}")
 
 # ----------------------------------------------------------------------------
@@ -160,6 +160,12 @@ qt6_add_resources(RPCS4_RESOURCES ${RESOURCE_FILE})
 qt6_add_executable(rpcs4
     ${GUI_SOURCES}
     ${RPCS4_RESOURCES}
+)
+
+# Compile and embed the Arabic Qt translation catalog in the executable.
+qt_add_translations(rpcs4
+    TS_FILES ${CMAKE_SOURCE_DIR}/translations/rpcs4_ar.ts
+    RESOURCE_PREFIX "/i18n"
 )
 
 # GUI include paths - src/ is the root for all #include "gui/..." etc.
