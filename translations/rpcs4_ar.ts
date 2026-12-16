@@ -839,6 +839,10 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
       <source>Enable Unsafe Optimizations</source>
       <translation>تفعيل التحسينات غير الآمنة</translation>
     </message>
+    <message>
+      <source>Advanced</source>
+      <translation>متقدم</translation>
+    </message>
   </context>
   <context>
     <name>GpuSettingsWidget</name>
@@ -1010,6 +1014,10 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
       <source>Anisotropic Filtering:</source>
       <translation>الترشيح متباين الخواص:</translation>
     </message>
+    <message>
+      <source>%1 x %2</source>
+      <translation>%1 × %2</translation>
+    </message>
   </context>
   <context>
     <name>AudioSettingsWidget</name>
@@ -1068,6 +1076,14 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
     <message>
       <source>Audio Buffer:</source>
       <translation>مخزن الصوت:</translation>
+    </message>
+    <message>
+      <source>Set the master audio volume (0-100%).</source>
+      <translation>ضبط مستوى الصوت الرئيسي (من 0 إلى 100٪).</translation>
+    </message>
+    <message>
+      <source>%1%</source>
+      <translation>%1٪</translation>
     </message>
   </context>
   <context>
@@ -1279,6 +1295,66 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
       <source>Installing...</source>
       <translation>جارٍ التثبيت...</translation>
     </message>
+    <message>
+      <source>Select the system language for the emulated PS4 console.</source>
+      <translation>حدد لغة نظام جهاز PS4 الافتراضي.</translation>
+    </message>
+    <message>
+      <source>Automatic</source>
+      <translation>تلقائي</translation>
+    </message>
+    <message>
+      <source>Shows the currently installed PS4 firmware version.</source>
+      <translation>يعرض إصدار البرنامج الثابت المثبت حالياً.</translation>
+    </message>
+    <message>
+      <source>./games</source>
+      <translation>./games</translation>
+    </message>
+    <message>
+      <source>Directory where game data is stored.</source>
+      <translation>المجلد الذي تُخزّن فيه بيانات الألعاب.</translation>
+    </message>
+    <message>
+      <source>./system</source>
+      <translation>./system</translation>
+    </message>
+    <message>
+      <source>PS4 system files directory (required for firmware).</source>
+      <translation>مجلد ملفات نظام PS4 (مطلوب للبرنامج الثابت).</translation>
+    </message>
+    <message>
+      <source>./system_ex</source>
+      <translation>./system_ex</translation>
+    </message>
+    <message>
+      <source>Extended system files directory.</source>
+      <translation>مجلد ملفات النظام الإضافية.</translation>
+    </message>
+    <message>
+      <source></source>
+      <translation></translation>
+    </message>
+    <message>
+      <source>Directory containing additional system modules (.sprx files).</source>
+      <translation>المجلد الذي يحتوي على وحدات النظام الإضافية (.sprx).</translation>
+    </message>
+    <message>
+      <source>The active user ID for the emulated console.</source>
+      <translation>معرّف المستخدم النشط لجهاز PS4 الافتراضي.</translation>
+    </message>
+    <message>
+      <source>Open the user data directory in the system file manager.</source>
+      <translation>فتح مجلد بيانات المستخدم في مستكشف الملفات.</translation>
+    </message>
+    <message>
+      <source>Open the system storage directory in the system file manager.</source>
+      <translation>فتح مجلد تخزين النظام في مستكشف الملفات.</translation>
+    </message>
+    <message>
+      <source>PS4 Firmware Package (*.pkg);;All Files (*)</source>
+      <translation>حزمة نظام PS4 (*.pkg);;جميع الملفات (*)</translation>
+    </message>
   </context>
   <context>
     <name>AdvancedSettingsWidget</name>
@@ -1377,6 +1453,22 @@ This dialog will allow button mapping, axis calibration, and sensitivity adjustm
     <message>
       <source>GPU Device ID:</source>
       <translation>معرّف جهاز GPU:</translation>
+    </message>
+    <message>
+      <source>Enable verbose debug logging to the log window.</source>
+      <translation>تفعيل التسجيل التفصيلي لأحداث التصحيح في نافذة السجل.</translation>
+    </message>
+    <message>
+      <source>Enable GPU debugging. Logs detailed GPU command information.</source>
+      <translation>تفعيل تصحيح GPU وتسجيل تفاصيل أوامر الرسوميات.</translation>
+    </message>
+    <message>
+      <source>Enable CPU debugging. Logs detailed CPU execution information.</source>
+      <translation>تفعيل تصحيح CPU وتسجيل تفاصيل تنفيذ المعالج.</translation>
+    </message>
+    <message>
+      <source>Log SPU (Synergistic Processing Unit) shader translation details.</source>
+      <translation>تسجيل تفاصيل ترجمة تظليل SPU (وحدة المعالجة المتجانسة).</translation>
     </message>
   </context>
 </TS>
