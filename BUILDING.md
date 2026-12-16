@@ -22,7 +22,7 @@
 |------------|----------------|----------|-------|
 | CMake | 3.22 | Yes | |
 | C++ Compiler | C++23 support | Yes | MSVC 2022 17.5+, GCC 13+, Clang 16+ |
-| Qt6 | 6.5 | Yes | Core, Widgets, Gui, Network modules |
+| Qt6 | 6.5 | Yes | Core, Widgets, Gui, Network, and LinguistTools (Qt Tools) modules |
 | Vulkan SDK | 1.2 | Yes | Headers and loader |
 | SDL2 | 2.28 | Recommended | Audio and input |
 | Git | 2.0 | Yes | For submodules |
@@ -32,7 +32,7 @@
 - **Compiler:** Visual Studio 2022 (MSVC) 17.5 or later with C++23 support
 - **Windows SDK:** 10.0.19041.0 or later
 - **Vulkan SDK:** Install from [LunarG](https://vulkan.lunarg.com/sdk/home) (includes glslang, SPIRV-Tools)
-- **Qt6:** Install via the [Qt Online Installer](https://www.qt.io/download-qt-installer) or vcpkg (`vcpkg install qt6-base qt6-network`)
+- **Qt6:** Install via the [Qt Online Installer](https://www.qt.io/download-qt-installer), including the Qt Tools / LinguistTools component, or vcpkg with the matching Qt base and tools packages
 - **SDL2:** Install via vcpkg (`vcpkg install sdl2`) or [libsdl.org](https://www.libsdl.org/)
 - **PowerShell** or **Developer Command Prompt** for building
 
@@ -46,7 +46,7 @@ sudo apt install build-essential cmake git pkg-config
 sudo apt install g++-13 || sudo add-apt-repository ppa:ubuntu-toolchain-r/test && sudo apt update && sudo apt install g++-13
 
 # Qt6
-sudo apt install qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 libqt6widgets6 libqt6network6
+sudo apt install qt6-base-dev qt6-base-private-dev libqt6core6 libqt6gui6 libqt6widgets6 libqt6network6 qt6-tools-dev qt6-tools-dev-tools
 
 # Vulkan
 sudo apt install libvulkan-dev vulkan-validationlayers-dev spirv-tools glslang-tools
@@ -145,6 +145,17 @@ The resulting executable will be at:
 - **Windows:** `build/bin/Debug/rpcs4.exe` or `build/bin/rpcs4.exe`
 - **Linux:** `build/rpcs4`
 - **macOS:** `build/rpcs4.app/Contents/MacOS/rpcs4` (if bundled) or `build/rpcs4`
+
+
+## Windows release packages
+
+The GitHub Actions workflow builds the 64-bit Windows Release configuration with MSVC 2022. It stages the Qt runtime with `windeployqt`, includes `SDL2.dll`, and packages the official Microsoft Visual C++ Redistributable installer.
+
+The workflow publishes two artifacts:
+- `RPCS4-Setup-x64.exe` — Inno Setup installer, with English and Arabic installer languages.
+- `RPCS4-Windows-x64-Portable.zip` — portable application folder, including the Visual C++ Redistributable installer.
+
+To generate packages from this fork, enable GitHub Actions in the repository's Actions tab, then run the `CI` workflow against the `enhanced/qt-performance-dashboard` branch. The workflow artifacts appear on the run page. Pushing a `v*` tag also attaches both packages to a GitHub Release.
 
 ## Build Options
 
