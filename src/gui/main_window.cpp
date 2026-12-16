@@ -547,6 +547,13 @@ void MainWindow::setupStatusBar() {
   m_statusGpuLabel->setContentsMargins(8, 0, 8, 0);
   statusBar->addPermanentWidget(m_statusGpuLabel);
 
+  m_statusFrameTimeLabel =
+      new QLabel(QStringLiteral("Frame: 0.0 ms"), this);
+  m_statusFrameTimeLabel->setContentsMargins(8, 0, 8, 0);
+  m_statusFrameTimeLabel->setToolTip(
+      QStringLiteral("Average frame time in milliseconds"));
+  statusBar->addPermanentWidget(m_statusFrameTimeLabel);
+
   statusBar->showMessage(QStringLiteral("Ready"));
 }
 
@@ -1410,6 +1417,7 @@ void MainWindow::onGameStopped() {
   m_statusFpsLabel->setText(QStringLiteral("FPS: 0.0"));
   m_statusCpuLabel->setText(QStringLiteral("CPU: 0%"));
   m_statusGpuLabel->setText(QStringLiteral("GPU: 0%"));
+  m_statusFrameTimeLabel->setText(QStringLiteral("Frame: 0.0 ms"));
   statusBar()->showMessage(QStringLiteral("Game stopped"), 3000);
 }
 
@@ -1420,6 +1428,7 @@ void MainWindow::onGameCrashed(const QString &error) {
   m_statusFpsLabel->setText(QStringLiteral("FPS: 0.0"));
   m_statusCpuLabel->setText(QStringLiteral("CPU: 0%"));
   m_statusGpuLabel->setText(QStringLiteral("GPU: 0%"));
+  m_statusFrameTimeLabel->setText(QStringLiteral("Frame: 0.0 ms"));
 
   QMessageBox::critical(
       this, QStringLiteral("Game Crashed"),
@@ -1434,11 +1443,12 @@ void MainWindow::onStatusUpdate(const QString &message) {
 
 void MainWindow::onPerformanceUpdate(double fps, double frameTime, double cpu,
                                      double gpu, double vram) {
-  Q_UNUSED(frameTime)
   Q_UNUSED(vram)
   m_statusFpsLabel->setText(QStringLiteral("FPS: %1").arg(fps, 0, 'f', 1));
   m_statusCpuLabel->setText(QStringLiteral("CPU: %1%").arg(cpu, 0, 'f', 0));
   m_statusGpuLabel->setText(QStringLiteral("GPU: %1%").arg(gpu, 0, 'f', 0));
+  m_statusFrameTimeLabel->setText(
+      QStringLiteral("Frame: %1 ms").arg(frameTime, 0, 'f', 2));
 }
 
 // ============================================================================
