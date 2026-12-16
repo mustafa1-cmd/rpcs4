@@ -616,6 +616,10 @@
       <translation>لم يتم العثور على ذاكرة تظليل لهذه اللعبة.</translation>
     </message>
     <message>
+      <source>&amp;Language</source>
+      <translation>اللغة (&amp;L)</translation>
+    </message>
+    <message>
       <source>Language</source>
       <translation>اللغة</translation>
     </message>
