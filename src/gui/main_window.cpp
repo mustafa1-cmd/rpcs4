@@ -73,7 +73,7 @@ MainWindow::~MainWindow() {
 void MainWindow::closeEvent(QCloseEvent *event) {
   if (m_isGameRunning) {
     auto result = QMessageBox::question(
-        this, QStringLiteral("Game Running"),
+        this, tr("Game Running"),
         QStringLiteral(
             "A game is currently running. Are you sure you want to exit?\n"
             "The emulation will be stopped."),
@@ -134,90 +134,90 @@ void MainWindow::setupMenuBar() {
   // ------------------------------------------------------------------
   // File Menu
   // ------------------------------------------------------------------
-  auto *fileMenu = menuBar->addMenu(QStringLiteral("&File"));
+  auto *fileMenu = menuBar->addMenu(tr("&File"));
 
-  auto *actBoot = fileMenu->addAction(QStringLiteral("Boot Game..."));
+  auto *actBoot = fileMenu->addAction(tr("Boot Game..."));
   actBoot->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
   actBoot->setStatusTip(
-      QStringLiteral("Boot a game from a folder or ELF file"));
+      tr("Boot a game from a folder or ELF file"));
   connect(actBoot, &QAction::triggered, this, &MainWindow::onBootGameFile);
 
   auto *actInstallPkg =
-      fileMenu->addAction(QStringLiteral("Install Package (.pkg)..."));
+      fileMenu->addAction(tr("Install Package (.pkg)..."));
   actInstallPkg->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
-  actInstallPkg->setStatusTip(QStringLiteral("Install a .pkg game package"));
+  actInstallPkg->setStatusTip(tr("Install a .pkg game package"));
   connect(actInstallPkg, &QAction::triggered, this,
           &MainWindow::onInstallPackage);
 
   auto *actInstallFw =
-      fileMenu->addAction(QStringLiteral("Install Firmware..."));
+      fileMenu->addAction(tr("Install Firmware..."));
   actInstallFw->setStatusTip(
-      QStringLiteral("Install PS4 firmware from a .pkg file"));
+      tr("Install PS4 firmware from a .pkg file"));
   connect(actInstallFw, &QAction::triggered, this,
           &MainWindow::onInstallFirmware);
 
   auto *actInstallAddon =
-      fileMenu->addAction(QStringLiteral("Install Add-on..."));
+      fileMenu->addAction(tr("Install Add-on..."));
   actInstallAddon->setStatusTip(
-      QStringLiteral("Install DLC or add-on content"));
+      tr("Install DLC or add-on content"));
   connect(actInstallAddon, &QAction::triggered, this,
           &MainWindow::onInstallAddon);
 
   fileMenu->addSeparator();
 
   auto *actOpenInstallDir =
-      fileMenu->addAction(QStringLiteral("Open Install Directory"));
+      fileMenu->addAction(tr("Open Install Directory"));
   actOpenInstallDir->setStatusTip(
-      QStringLiteral("Open the game installation directory in file manager"));
+      tr("Open the game installation directory in file manager"));
   connect(actOpenInstallDir, &QAction::triggered, this,
           &MainWindow::onOpenInstallDirectory);
 
   auto *actOpenUserDir =
-      fileMenu->addAction(QStringLiteral("Open User Directory"));
+      fileMenu->addAction(tr("Open User Directory"));
   actOpenUserDir->setStatusTip(
-      QStringLiteral("Open the user data directory in file manager"));
+      tr("Open the user data directory in file manager"));
   connect(actOpenUserDir, &QAction::triggered, this,
           &MainWindow::onOpenUserDirectory);
 
   fileMenu->addSeparator();
 
-  auto *actExit = fileMenu->addAction(QStringLiteral("Exit"));
+  auto *actExit = fileMenu->addAction(tr("Exit"));
   actExit->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Q));
   actExit->setMenuRole(QAction::QuitRole);
-  actExit->setStatusTip(QStringLiteral("Exit RPCS4"));
+  actExit->setStatusTip(tr("Exit RPCS4"));
   connect(actExit, &QAction::triggered, this, &QMainWindow::close);
 
   // ------------------------------------------------------------------
   // View Menu
   // ------------------------------------------------------------------
-  auto *viewMenu = menuBar->addMenu(QStringLiteral("&View"));
+  auto *viewMenu = menuBar->addMenu(tr("&View"));
 
   // View mode sub-menu
-  auto *viewModeMenu = viewMenu->addMenu(QStringLiteral("Game List View"));
+  auto *viewModeMenu = viewMenu->addMenu(tr("Game List View"));
 
   m_viewModeGroup = new QActionGroup(this);
   m_viewModeGroup->setExclusive(true);
 
-  m_actListView = viewModeMenu->addAction(QStringLiteral("List View"));
+  m_actListView = viewModeMenu->addAction(tr("List View"));
   m_actListView->setCheckable(true);
   m_actListView->setShortcut(QKeySequence(Qt::Key_F5));
-  m_actListView->setStatusTip(QStringLiteral("Display games as a list"));
+  m_actListView->setStatusTip(tr("Display games as a list"));
   m_actListView->setActionGroup(m_viewModeGroup);
   connect(m_actListView, &QAction::triggered, this, &MainWindow::onSetListView);
 
-  m_actGridView = viewModeMenu->addAction(QStringLiteral("Grid View"));
+  m_actGridView = viewModeMenu->addAction(tr("Grid View"));
   m_actGridView->setCheckable(true);
   m_actGridView->setShortcut(QKeySequence(Qt::Key_F6));
   m_actGridView->setStatusTip(
-      QStringLiteral("Display games as a grid of cover art cards"));
+      tr("Display games as a grid of cover art cards"));
   m_actGridView->setActionGroup(m_viewModeGroup);
   connect(m_actGridView, &QAction::triggered, this, &MainWindow::onSetGridView);
 
-  m_actCompactView = viewModeMenu->addAction(QStringLiteral("Compact View"));
+  m_actCompactView = viewModeMenu->addAction(tr("Compact View"));
   m_actCompactView->setCheckable(true);
   m_actCompactView->setShortcut(QKeySequence(Qt::Key_F7));
   m_actCompactView->setStatusTip(
-      QStringLiteral("Display games in a compact list"));
+      tr("Display games in a compact list"));
   m_actCompactView->setActionGroup(m_viewModeGroup);
   connect(m_actCompactView, &QAction::triggered, this,
           &MainWindow::onSetCompactView);
@@ -225,36 +225,36 @@ void MainWindow::setupMenuBar() {
   viewMenu->addSeparator();
 
   // Sort by sub-menu
-  auto *sortMenu = viewMenu->addMenu(QStringLiteral("Sort By"));
+  auto *sortMenu = viewMenu->addMenu(tr("Sort By"));
 
   m_sortColumnGroup = new QActionGroup(this);
   m_sortColumnGroup->setExclusive(true);
 
-  m_actSortName = sortMenu->addAction(QStringLiteral("Name"));
+  m_actSortName = sortMenu->addAction(tr("Name"));
   m_actSortName->setCheckable(true);
   m_actSortName->setChecked(true);
   m_actSortName->setActionGroup(m_sortColumnGroup);
   connect(m_actSortName, &QAction::triggered, this, &MainWindow::onSortByName);
 
-  m_actSortSerial = sortMenu->addAction(QStringLiteral("Serial"));
+  m_actSortSerial = sortMenu->addAction(tr("Serial"));
   m_actSortSerial->setCheckable(true);
   m_actSortSerial->setActionGroup(m_sortColumnGroup);
   connect(m_actSortSerial, &QAction::triggered, this,
           &MainWindow::onSortBySerial);
 
-  m_actSortVersion = sortMenu->addAction(QStringLiteral("Version"));
+  m_actSortVersion = sortMenu->addAction(tr("Version"));
   m_actSortVersion->setCheckable(true);
   m_actSortVersion->setActionGroup(m_sortColumnGroup);
   connect(m_actSortVersion, &QAction::triggered, this,
           &MainWindow::onSortByVersion);
 
-  m_actSortLastPlayed = sortMenu->addAction(QStringLiteral("Last Played"));
+  m_actSortLastPlayed = sortMenu->addAction(tr("Last Played"));
   m_actSortLastPlayed->setCheckable(true);
   m_actSortLastPlayed->setActionGroup(m_sortColumnGroup);
   connect(m_actSortLastPlayed, &QAction::triggered, this,
           &MainWindow::onSortByLastPlayed);
 
-  m_actSortPlayTime = sortMenu->addAction(QStringLiteral("Play Time"));
+  m_actSortPlayTime = sortMenu->addAction(tr("Play Time"));
   m_actSortPlayTime->setCheckable(true);
   m_actSortPlayTime->setActionGroup(m_sortColumnGroup);
   connect(m_actSortPlayTime, &QAction::triggered, this,
@@ -262,176 +262,211 @@ void MainWindow::setupMenuBar() {
 
   viewMenu->addSeparator();
 
-  m_actShowHidden = viewMenu->addAction(QStringLiteral("Show Hidden Games"));
+  m_actShowHidden = viewMenu->addAction(tr("Show Hidden Games"));
   m_actShowHidden->setCheckable(true);
   m_actShowHidden->setStatusTip(
-      QStringLiteral("Show games that have been hidden"));
+      tr("Show games that have been hidden"));
   connect(m_actShowHidden, &QAction::toggled, this,
           &MainWindow::onToggleHiddenGames);
 
-  m_actShowToolbar = viewMenu->addAction(QStringLiteral("Show Toolbar"));
+  m_actShowToolbar = viewMenu->addAction(tr("Show Toolbar"));
   m_actShowToolbar->setCheckable(true);
   m_actShowToolbar->setChecked(true);
   m_actShowToolbar->setStatusTip(
-      QStringLiteral("Toggle the main toolbar visibility"));
+      tr("Toggle the main toolbar visibility"));
   connect(m_actShowToolbar, &QAction::toggled, this,
           &MainWindow::onToggleToolbar);
 
-  m_actShowStatusBar = viewMenu->addAction(QStringLiteral("Show Status Bar"));
+  m_actShowStatusBar = viewMenu->addAction(tr("Show Status Bar"));
   m_actShowStatusBar->setCheckable(true);
   m_actShowStatusBar->setChecked(true);
   m_actShowStatusBar->setStatusTip(
-      QStringLiteral("Toggle the status bar visibility"));
+      tr("Toggle the status bar visibility"));
   connect(m_actShowStatusBar, &QAction::toggled, this,
           &MainWindow::onToggleStatusBar);
 
   viewMenu->addSeparator();
 
-  auto *actRefresh = viewMenu->addAction(QStringLiteral("Refresh"));
+  auto *actRefresh = viewMenu->addAction(tr("Refresh"));
   actRefresh->setShortcuts(
       {QKeySequence(Qt::Key_F5), QKeySequence(Qt::CTRL | Qt::Key_R)});
-  actRefresh->setStatusTip(QStringLiteral("Rescan the game directories"));
+  actRefresh->setStatusTip(tr("Rescan the game directories"));
   connect(actRefresh, &QAction::triggered, this, &MainWindow::onRefreshGames);
 
   // ------------------------------------------------------------------
   // Configuration Menu
   // ------------------------------------------------------------------
-  auto *configMenu = menuBar->addMenu(QStringLiteral("&Configuration"));
+  auto *configMenu = menuBar->addMenu(tr("&Configuration"));
 
-  auto *actCpu = configMenu->addAction(QStringLiteral("CPU Settings..."));
-  actCpu->setStatusTip(QStringLiteral("Configure CPU emulation settings"));
+  auto *actCpu = configMenu->addAction(tr("CPU Settings..."));
+  actCpu->setStatusTip(tr("Configure CPU emulation settings"));
   connect(actCpu, &QAction::triggered, this, &MainWindow::onCpuSettings);
 
-  auto *actGpu = configMenu->addAction(QStringLiteral("GPU Settings..."));
-  actGpu->setStatusTip(QStringLiteral("Configure GPU and rendering settings"));
+  auto *actGpu = configMenu->addAction(tr("GPU Settings..."));
+  actGpu->setStatusTip(tr("Configure GPU and rendering settings"));
   connect(actGpu, &QAction::triggered, this, &MainWindow::onGpuSettings);
 
-  auto *actAudio = configMenu->addAction(QStringLiteral("Audio Settings..."));
-  actAudio->setStatusTip(QStringLiteral("Configure audio output settings"));
+  auto *actAudio = configMenu->addAction(tr("Audio Settings..."));
+  actAudio->setStatusTip(tr("Configure audio output settings"));
   connect(actAudio, &QAction::triggered, this, &MainWindow::onAudioSettings);
 
   auto *actInput =
-      configMenu->addAction(QStringLiteral("Input / Controllers..."));
+      configMenu->addAction(tr("Input / Controllers..."));
   actInput->setStatusTip(
-      QStringLiteral("Configure controller and input settings"));
+      tr("Configure controller and input settings"));
   connect(actInput, &QAction::triggered, this, &MainWindow::onInputSettings);
 
   auto *actNetwork =
-      configMenu->addAction(QStringLiteral("Network Settings..."));
-  actNetwork->setStatusTip(QStringLiteral("Configure network settings"));
+      configMenu->addAction(tr("Network Settings..."));
+  actNetwork->setStatusTip(tr("Configure network settings"));
   connect(actNetwork, &QAction::triggered, this,
           &MainWindow::onNetworkSettings);
 
-  auto *actSystem = configMenu->addAction(QStringLiteral("System Settings..."));
-  actSystem->setStatusTip(QStringLiteral("Configure system settings"));
+  auto *actSystem = configMenu->addAction(tr("System Settings..."));
+  actSystem->setStatusTip(tr("Configure system settings"));
   connect(actSystem, &QAction::triggered, this, &MainWindow::onSystemSettings);
 
   auto *actAdvanced =
-      configMenu->addAction(QStringLiteral("Advanced Settings..."));
+      configMenu->addAction(tr("Advanced Settings..."));
   actAdvanced->setStatusTip(
-      QStringLiteral("Configure advanced emulation settings"));
+      tr("Configure advanced emulation settings"));
   connect(actAdvanced, &QAction::triggered, this,
           &MainWindow::onAdvancedSettings);
 
   configMenu->addSeparator();
 
-  auto *actSave = configMenu->addAction(QStringLiteral("Save Configuration"));
+  auto *actSave = configMenu->addAction(tr("Save Configuration"));
   actSave->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_S));
-  actSave->setStatusTip(QStringLiteral("Save all configuration settings"));
+  actSave->setStatusTip(tr("Save all configuration settings"));
   connect(actSave, &QAction::triggered, this, &MainWindow::onSaveConfiguration);
 
   configMenu->addSeparator();
 
   auto *actCustomConfig = configMenu->addAction(
-      QStringLiteral("Create Custom Configuration for Current Game"));
+      tr("Create Custom Configuration for Current Game"));
   actCustomConfig->setStatusTip(
-      QStringLiteral("Create a per-game custom configuration"));
+      tr("Create a per-game custom configuration"));
   connect(actCustomConfig, &QAction::triggered, this,
           &MainWindow::onCreateCustomConfig);
 
   // ------------------------------------------------------------------
   // Manage Menu
   // ------------------------------------------------------------------
-  auto *manageMenu = menuBar->addMenu(QStringLiteral("&Manage"));
+  auto *manageMenu = menuBar->addMenu(tr("&Manage"));
 
   auto *actGameData =
-      manageMenu->addAction(QStringLiteral("Game Data Management..."));
-  actGameData->setStatusTip(QStringLiteral("Manage game data and caches"));
+      manageMenu->addAction(tr("Game Data Management..."));
+  actGameData->setStatusTip(tr("Manage game data and caches"));
   connect(actGameData, &QAction::triggered, this,
           &MainWindow::onGameDataManagement);
 
   auto *actUpdates =
-      manageMenu->addAction(QStringLiteral("Update Management..."));
-  actUpdates->setStatusTip(QStringLiteral("Manage game updates"));
+      manageMenu->addAction(tr("Update Management..."));
+  actUpdates->setStatusTip(tr("Manage game updates"));
   connect(actUpdates, &QAction::triggered, this,
           &MainWindow::onUpdateManagement);
 
-  auto *actDlc = manageMenu->addAction(QStringLiteral("DLC Management..."));
-  actDlc->setStatusTip(QStringLiteral("Manage downloaded content"));
+  auto *actDlc = manageMenu->addAction(tr("DLC Management..."));
+  actDlc->setStatusTip(tr("Manage downloaded content"));
   connect(actDlc, &QAction::triggered, this, &MainWindow::onDlcManagement);
 
   manageMenu->addSeparator();
 
-  auto *actUsers = manageMenu->addAction(QStringLiteral("User Management..."));
-  actUsers->setStatusTip(QStringLiteral("Manage user profiles"));
+  auto *actUsers = manageMenu->addAction(tr("User Management..."));
+  actUsers->setStatusTip(tr("Manage user profiles"));
   connect(actUsers, &QAction::triggered, this, &MainWindow::onUserManagement);
 
   // ------------------------------------------------------------------
   // Utilities Menu
   // ------------------------------------------------------------------
-  auto *utilMenu = menuBar->addMenu(QStringLiteral("&Utilities"));
+  auto *utilMenu = menuBar->addMenu(tr("&Utilities"));
 
-  auto *actLog = utilMenu->addAction(QStringLiteral("Log Window"));
+  auto *actLog = utilMenu->addAction(tr("Log Window"));
   actLog->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_L));
-  actLog->setStatusTip(QStringLiteral("Open the log window"));
+  actLog->setStatusTip(tr("Open the log window"));
   connect(actLog, &QAction::triggered, this, &MainWindow::onShowLogWindow);
 
   auto *actPerfOverlay =
-      utilMenu->addAction(QStringLiteral("Performance Overlay"));
+      utilMenu->addAction(tr("Performance Overlay"));
   actPerfOverlay->setCheckable(true);
   actPerfOverlay->setStatusTip(
-      QStringLiteral("Toggle the on-screen performance overlay"));
+      tr("Toggle the on-screen performance overlay"));
   connect(actPerfOverlay, &QAction::toggled, this,
           &MainWindow::onTogglePerformanceOverlay);
 
   utilMenu->addSeparator();
 
   auto *actCheckUpdates =
-      utilMenu->addAction(QStringLiteral("Check for Updates"));
+      utilMenu->addAction(tr("Check for Updates"));
   actCheckUpdates->setStatusTip(
-      QStringLiteral("Check for newer versions of RPCS4"));
+      tr("Check for newer versions of RPCS4"));
   connect(actCheckUpdates, &QAction::triggered, this,
           &MainWindow::onCheckForUpdates);
 
   // ------------------------------------------------------------------
   // Help Menu
   // ------------------------------------------------------------------
-  auto *helpMenu = menuBar->addMenu(QStringLiteral("&Help"));
+  auto *helpMenu = menuBar->addMenu(tr("&Help"));
 
-  auto *actAbout = helpMenu->addAction(QStringLiteral("About RPCS4..."));
+  auto *actAbout = helpMenu->addAction(tr("About RPCS4..."));
   actAbout->setMenuRole(QAction::AboutRole);
-  actAbout->setStatusTip(QStringLiteral("Show information about RPCS4"));
+  actAbout->setStatusTip(tr("Show information about RPCS4"));
   connect(actAbout, &QAction::triggered, this, &MainWindow::onAbout);
 
   auto *actCompat =
-      helpMenu->addAction(QStringLiteral("Check for Compatibility Updates"));
+      helpMenu->addAction(tr("Check for Compatibility Updates"));
   actCompat->setStatusTip(
-      QStringLiteral("Check online for game compatibility status updates"));
+      tr("Check online for game compatibility status updates"));
   connect(actCompat, &QAction::triggered, this,
           &MainWindow::onCheckCompatibility);
 
   auto *actGitHub =
-      helpMenu->addAction(QStringLiteral("Visit GitHub Repository"));
+      helpMenu->addAction(tr("Visit GitHub Repository"));
   actGitHub->setStatusTip(
-      QStringLiteral("Open the RPCS4 GitHub repository in your browser"));
+      tr("Open the RPCS4 GitHub repository in your browser"));
   connect(actGitHub, &QAction::triggered, this, &MainWindow::onVisitGitHub);
 
   helpMenu->addSeparator();
 
-  auto *actAboutQt = helpMenu->addAction(QStringLiteral("About Qt..."));
+  auto *actAboutQt = helpMenu->addAction(tr("About Qt..."));
   actAboutQt->setMenuRole(QAction::AboutQtRole);
-  actAboutQt->setStatusTip(QStringLiteral("Show information about Qt"));
+  actAboutQt->setStatusTip(tr("Show information about Qt"));
   connect(actAboutQt, &QAction::triggered, this, &MainWindow::onAboutQt);
+
+  // The selected language is applied on the next launch so every widget
+  // and dialog is created with a consistent translation.
+  auto *languageMenu = menuBar->addMenu(tr("&Language"));
+  auto *languageGroup = new QActionGroup(this);
+  languageGroup->setExclusive(true);
+
+  auto *englishAction = languageMenu->addAction(tr("English"));
+  englishAction->setCheckable(true);
+  englishAction->setActionGroup(languageGroup);
+
+  auto *arabicAction = languageMenu->addAction(tr("العربية"));
+  arabicAction->setCheckable(true);
+  arabicAction->setActionGroup(languageGroup);
+
+  const QString activeLanguage = EmuSettings::instance().uiLanguage();
+  englishAction->setChecked(activeLanguage != QStringLiteral("ar"));
+  arabicAction->setChecked(activeLanguage == QStringLiteral("ar"));
+
+  const auto selectLanguage = [this](const QString &language) {
+    auto &settings = EmuSettings::instance();
+    if (settings.uiLanguage() == language)
+      return;
+
+    settings.setUiLanguage(language);
+    settings.save();
+    QMessageBox::information(
+        this, tr("Language"),
+        tr("Restart RPCS4 to apply the selected language."));
+  };
+
+  connect(englishAction, &QAction::triggered, this,
+          [selectLanguage]() { selectLanguage(QStringLiteral("en")); });
+  connect(arabicAction, &QAction::triggered, this,
+          [selectLanguage]() { selectLanguage(QStringLiteral("ar")); });
 }
 
 // ============================================================================
@@ -440,40 +475,40 @@ void MainWindow::setupMenuBar() {
 
 void MainWindow::setupToolbar() {
   m_actBoot = new QAction(this);
-  m_actBoot->setText(QStringLiteral("Boot"));
+  m_actBoot->setText(tr("Boot"));
   m_actBoot->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
-  m_actBoot->setToolTip(QStringLiteral("Boot selected game"));
+  m_actBoot->setToolTip(tr("Boot selected game"));
   m_actBoot->setEnabled(false);
   m_actBoot->setObjectName(QStringLiteral("bootButton"));
   connect(m_actBoot, &QAction::triggered, this,
           &MainWindow::onBootSelectedGame);
 
   m_actStop = new QAction(this);
-  m_actStop->setText(QStringLiteral("Stop"));
+  m_actStop->setText(tr("Stop"));
   m_actStop->setIcon(style()->standardIcon(QStyle::SP_MediaStop));
-  m_actStop->setToolTip(QStringLiteral("Stop current game"));
+  m_actStop->setToolTip(tr("Stop current game"));
   m_actStop->setEnabled(false);
   m_actStop->setObjectName(QStringLiteral("stopButton"));
   connect(m_actStop, &QAction::triggered, this, &MainWindow::onStopGame);
 
   m_actRefresh = new QAction(this);
-  m_actRefresh->setText(QStringLiteral("Refresh"));
+  m_actRefresh->setText(tr("Refresh"));
   m_actRefresh->setIcon(style()->standardIcon(QStyle::SP_BrowserReload));
-  m_actRefresh->setToolTip(QStringLiteral("Refresh game list"));
+  m_actRefresh->setToolTip(tr("Refresh game list"));
   connect(m_actRefresh, &QAction::triggered, this, &MainWindow::onRefreshGames);
 
   m_actInstall = new QAction(this);
-  m_actInstall->setText(QStringLiteral("Install"));
+  m_actInstall->setText(tr("Install"));
   m_actInstall->setIcon(style()->standardIcon(QStyle::SP_DialogOpenButton));
-  m_actInstall->setToolTip(QStringLiteral("Install package (.pkg)"));
+  m_actInstall->setToolTip(tr("Install package (.pkg)"));
   connect(m_actInstall, &QAction::triggered, this,
           &MainWindow::onInstallPackage);
 
   m_actSettings = new QAction(this);
-  m_actSettings->setText(QStringLiteral("Settings"));
+  m_actSettings->setText(tr("Settings"));
   m_actSettings->setIcon(
       style()->standardIcon(QStyle::SP_FileDialogDetailedView));
-  m_actSettings->setToolTip(QStringLiteral("Open settings"));
+  m_actSettings->setToolTip(tr("Open settings"));
   connect(m_actSettings, &QAction::triggered, this, &MainWindow::onGpuSettings);
 
   auto *toolBar = addToolBar(QStringLiteral("Main Toolbar"));
@@ -497,12 +532,12 @@ void MainWindow::setupToolbar() {
 
   // Search box
   m_searchBox = new QLineEdit(toolBar);
-  m_searchBox->setPlaceholderText(QStringLiteral("Search games..."));
+  m_searchBox->setPlaceholderText(tr("Search games..."));
   m_searchBox->setClearButtonEnabled(true);
   m_searchBox->setMaximumWidth(300);
   m_searchBox->setMinimumWidth(180);
   m_searchBox->setStatusTip(
-      QStringLiteral("Search games by title, serial, or other fields"));
+      tr("Search games by title, serial, or other fields"));
   toolBar->addWidget(m_searchBox);
 }
 
@@ -531,23 +566,30 @@ void MainWindow::setupCentralWidget() {
 void MainWindow::setupStatusBar() {
   auto *statusBar = this->statusBar();
 
-  m_statusGamesLabel = new QLabel(QStringLiteral("Games: 0"), this);
+  m_statusGamesLabel = new QLabel(tr("Games: 0"), this);
   m_statusGamesLabel->setContentsMargins(8, 0, 8, 0);
   statusBar->addPermanentWidget(m_statusGamesLabel);
 
-  m_statusFpsLabel = new QLabel(QStringLiteral("FPS: 0.0"), this);
+  m_statusFpsLabel = new QLabel(tr("FPS: 0.0"), this);
   m_statusFpsLabel->setContentsMargins(8, 0, 8, 0);
   statusBar->addPermanentWidget(m_statusFpsLabel);
 
-  m_statusCpuLabel = new QLabel(QStringLiteral("CPU: 0%"), this);
+  m_statusCpuLabel = new QLabel(tr("CPU: 0%"), this);
   m_statusCpuLabel->setContentsMargins(8, 0, 8, 0);
   statusBar->addPermanentWidget(m_statusCpuLabel);
 
-  m_statusGpuLabel = new QLabel(QStringLiteral("GPU: 0%"), this);
+  m_statusGpuLabel = new QLabel(tr("GPU: 0%"), this);
   m_statusGpuLabel->setContentsMargins(8, 0, 8, 0);
   statusBar->addPermanentWidget(m_statusGpuLabel);
 
-  statusBar->showMessage(QStringLiteral("Ready"));
+  m_statusFrameTimeLabel =
+      new QLabel(tr("Frame: 0.0 ms"), this);
+  m_statusFrameTimeLabel->setContentsMargins(8, 0, 8, 0);
+  m_statusFrameTimeLabel->setToolTip(
+      tr("Average frame time in milliseconds"));
+  statusBar->addPermanentWidget(m_statusFrameTimeLabel);
+
+  statusBar->showMessage(tr("Ready"));
 }
 
 // ============================================================================
@@ -710,7 +752,7 @@ void MainWindow::scanGames() {
         QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
 
     if (dir.isEmpty()) {
-      statusBar()->showMessage(QStringLiteral("No game directory selected"));
+      statusBar()->showMessage(tr("No game directory selected"));
       return;
     }
 
@@ -721,8 +763,8 @@ void MainWindow::scanGames() {
 
   // Show progress dialog
   QProgressDialog progress(QStringLiteral("Scanning game directories..."),
-                           QStringLiteral("Cancel"), 0, 100, this);
-  progress.setWindowTitle(QStringLiteral("Scanning Games"));
+                           tr("Cancel"), 0, 100, this);
+  progress.setWindowTitle(tr("Scanning Games"));
   progress.setWindowModality(Qt::WindowModal);
   progress.setMinimumDuration(500);
   progress.setValue(10);
@@ -749,7 +791,7 @@ void MainWindow::scanGames() {
 
   // Update game count in status bar
   m_statusGamesLabel->setText(
-      QStringLiteral("Games: %1").arg(visibleGames.size()));
+      tr("Games: %1").arg(visibleGames.size()));
 
   // Re-apply current search filter
   if (!m_searchBox->text().isEmpty()) {
@@ -789,8 +831,8 @@ void MainWindow::setGameListEnabled(bool enabled) {
 void MainWindow::onBootGameFile() {
   if (m_isGameRunning) {
     QMessageBox::warning(
-        this, QStringLiteral("Game Running"),
-        QStringLiteral("A game is already running. Stop it first."));
+        this, tr("Game Running"),
+        tr("A game is already running. Stop it first."));
     return;
   }
 
@@ -806,7 +848,7 @@ void MainWindow::onBootGameFile() {
 void MainWindow::onInstallPackage() {
   PkgInstallDialog dialog(this);
   if (dialog.exec() == QDialog::Accepted) {
-    statusBar()->showMessage(QStringLiteral("Package installed successfully"),
+    statusBar()->showMessage(tr("Package installed successfully"),
                              5000);
     scanGames();
   }
@@ -832,8 +874,8 @@ void MainWindow::onOpenInstallDirectory() {
   QString dir = EmuSettings::instance().gameInstallDir();
   if (dir.isEmpty()) {
     QMessageBox::information(
-        this, QStringLiteral("No Directory Set"),
-        QStringLiteral("No game install directory has been configured."));
+        this, tr("No Directory Set"),
+        tr("No game install directory has been configured."));
     return;
   }
   QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
@@ -843,8 +885,8 @@ void MainWindow::onOpenUserDirectory() {
   QString dir = EmuSettings::instance().userDataDir();
   if (dir.isEmpty()) {
     QMessageBox::information(
-        this, QStringLiteral("No Directory"),
-        QStringLiteral("User data directory not available."));
+        this, tr("No Directory"),
+        tr("User data directory not available."));
     return;
   }
   QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
@@ -942,7 +984,7 @@ void MainWindow::onToggleStatusBar(bool checked) {
 }
 
 void MainWindow::onRefreshGames() {
-  statusBar()->showMessage(QStringLiteral("Refreshing game list..."));
+  statusBar()->showMessage(tr("Refreshing game list..."));
   qApp->processEvents();
   scanGames();
 }
@@ -965,7 +1007,7 @@ void MainWindow::onAdvancedSettings() {
 
 void MainWindow::onSaveConfiguration() {
   EmuSettings::instance().save();
-  statusBar()->showMessage(QStringLiteral("Configuration saved"), 3000);
+  statusBar()->showMessage(tr("Configuration saved"), 3000);
 }
 
 void MainWindow::onCreateCustomConfig() {
@@ -975,7 +1017,7 @@ void MainWindow::onCreateCustomConfig() {
                     : m_gameGridView->selectedGameCopy();
     if (game.title_id.isEmpty()) {
       QMessageBox::information(
-          this, QStringLiteral("No Game Selected"),
+          this, tr("No Game Selected"),
           QStringLiteral(
               "Select a game first to create a custom configuration."));
       return;
@@ -983,8 +1025,8 @@ void MainWindow::onCreateCustomConfig() {
     showNotImplemented(QStringLiteral("Custom Config for %1").arg(game.title));
   } else {
     QMessageBox::information(
-        this, QStringLiteral("No Game Running"),
-        QStringLiteral("Start a game first to create a custom configuration."));
+        this, tr("No Game Running"),
+        tr("Start a game first to create a custom configuration."));
   }
 }
 
@@ -1019,8 +1061,8 @@ void MainWindow::onTogglePerformanceOverlay(bool checked) {
   EmuSettings::instance().setPerformanceOverlay(checked);
   EmuSettings::instance().save();
   statusBar()->showMessage(checked
-                               ? QStringLiteral("Performance overlay enabled")
-                               : QStringLiteral("Performance overlay disabled"),
+                               ? tr("Performance overlay enabled")
+                               : tr("Performance overlay disabled"),
                            2000);
 }
 
@@ -1045,7 +1087,7 @@ void MainWindow::onVisitGitHub() {
 }
 
 void MainWindow::onAboutQt() {
-  QMessageBox::aboutQt(this, QStringLiteral("About Qt"));
+  QMessageBox::aboutQt(this, tr("About Qt"));
 }
 
 // ============================================================================
@@ -1055,8 +1097,8 @@ void MainWindow::onAboutQt() {
 void MainWindow::onBootSelectedGame() {
   if (m_isGameRunning) {
     QMessageBox::warning(
-        this, QStringLiteral("Game Running"),
-        QStringLiteral("A game is already running. Stop it first."));
+        this, tr("Game Running"),
+        tr("A game is already running. Stop it first."));
     return;
   }
 
@@ -1065,8 +1107,8 @@ void MainWindow::onBootSelectedGame() {
                       : m_gameGridView->selectedGameCopy();
 
   if (game.install_path.isEmpty()) {
-    QMessageBox::information(this, QStringLiteral("No Game Selected"),
-                             QStringLiteral("Select a game to boot."));
+    QMessageBox::information(this, tr("No Game Selected"),
+                             tr("Select a game to boot."));
     return;
   }
 
@@ -1082,8 +1124,8 @@ void MainWindow::onStopGame() { EmulatorController::instance().stop(); }
 void MainWindow::onGameDoubleClicked(const GameInfo &game) {
   if (m_isGameRunning) {
     QMessageBox::warning(
-        this, QStringLiteral("Game Running"),
-        QStringLiteral("A game is already running. Stop it first."));
+        this, tr("Game Running"),
+        tr("A game is already running. Stop it first."));
     return;
   }
   if (!game.install_path.isEmpty()) {
@@ -1099,7 +1141,7 @@ void MainWindow::onGameSelected(const GameInfo *game) {
     QString tip = QStringLiteral("%1 [%2]").arg(game->title, game->title_id);
     statusBar()->showMessage(tip);
   } else if (!m_isGameRunning) {
-    statusBar()->showMessage(QStringLiteral("Ready"));
+    statusBar()->showMessage(tr("Ready"));
   }
 }
 
@@ -1117,12 +1159,12 @@ void MainWindow::onGameContextMenu(const QPoint &pos, const GameInfo &game) {
 QMenu *MainWindow::createContextMenu(const GameInfo &game) {
   auto *menu = new QMenu(this);
 
-  auto *actBoot = menu->addAction(QStringLiteral("Boot"));
+  auto *actBoot = menu->addAction(tr("Boot"));
   actBoot->setEnabled(!m_isGameRunning);
   connect(actBoot, &QAction::triggered, this, &MainWindow::onCtxBoot);
 
   auto *actBootCustom =
-      menu->addAction(QStringLiteral("Boot with Custom Settings..."));
+      menu->addAction(tr("Boot with Custom Settings..."));
   actBootCustom->setEnabled(!m_isGameRunning);
   connect(actBootCustom, &QAction::triggered, this,
           &MainWindow::onCtxBootWithCustomSettings);
@@ -1130,78 +1172,78 @@ QMenu *MainWindow::createContextMenu(const GameInfo &game) {
   menu->addSeparator();
 
   // Configure sub-menu
-  auto *configSubMenu = menu->addMenu(QStringLiteral("Configure"));
+  auto *configSubMenu = menu->addMenu(tr("Configure"));
 
   auto *actCreateConfig =
-      configSubMenu->addAction(QStringLiteral("Create Custom Configuration"));
+      configSubMenu->addAction(tr("Create Custom Configuration"));
   connect(actCreateConfig, &QAction::triggered, this,
           &MainWindow::onCtxCreateCustomConfig);
 
   auto *actEditConfig =
-      configSubMenu->addAction(QStringLiteral("Edit Custom Configuration"));
+      configSubMenu->addAction(tr("Edit Custom Configuration"));
   connect(actEditConfig, &QAction::triggered, this,
           &MainWindow::onCtxEditCustomConfig);
 
   auto *actResetConfig =
-      configSubMenu->addAction(QStringLiteral("Reset Custom Configuration"));
+      configSubMenu->addAction(tr("Reset Custom Configuration"));
   connect(actResetConfig, &QAction::triggered, this,
           &MainWindow::onCtxResetCustomConfig);
 
   auto *actCopyConfig =
-      configSubMenu->addAction(QStringLiteral("Copy Configuration"));
+      configSubMenu->addAction(tr("Copy Configuration"));
   connect(actCopyConfig, &QAction::triggered, this,
           &MainWindow::onCtxCopyConfiguration);
 
   menu->addSeparator();
 
   auto *actShortcut =
-      menu->addAction(QStringLiteral("Create Desktop Shortcut"));
+      menu->addAction(tr("Create Desktop Shortcut"));
   connect(actShortcut, &QAction::triggered, this,
           &MainWindow::onCtxCreateDesktopShortcut);
 
   menu->addSeparator();
 
   auto *actOpenInstallDir =
-      menu->addAction(QStringLiteral("Open Install Directory"));
+      menu->addAction(tr("Open Install Directory"));
   connect(actOpenInstallDir, &QAction::triggered, this,
           &MainWindow::onCtxOpenInstallDir);
 
   auto *actOpenSaveDir =
-      menu->addAction(QStringLiteral("Open Save Data Directory"));
+      menu->addAction(tr("Open Save Data Directory"));
   connect(actOpenSaveDir, &QAction::triggered, this,
           &MainWindow::onCtxOpenSaveDataDir);
 
   auto *actOpenTrophyDir =
-      menu->addAction(QStringLiteral("Open Trophy Directory"));
+      menu->addAction(tr("Open Trophy Directory"));
   connect(actOpenTrophyDir, &QAction::triggered, this,
           &MainWindow::onCtxOpenTrophyDir);
 
   auto *actOpenShaderDir =
-      menu->addAction(QStringLiteral("Open Shader Cache Directory"));
+      menu->addAction(tr("Open Shader Cache Directory"));
   connect(actOpenShaderDir, &QAction::triggered, this,
           &MainWindow::onCtxOpenShaderCacheDir);
 
   menu->addSeparator();
 
-  auto *actGameData = menu->addAction(QStringLiteral("Manage Game Data"));
+  auto *actGameData = menu->addAction(tr("Manage Game Data"));
   connect(actGameData, &QAction::triggered, this,
           &MainWindow::onCtxManageGameData);
 
-  auto *actUpdates = menu->addAction(QStringLiteral("Manage Updates"));
+  auto *actUpdates = menu->addAction(tr("Manage Updates"));
   connect(actUpdates, &QAction::triggered, this,
           &MainWindow::onCtxManageUpdates);
 
-  auto *actDlc = menu->addAction(QStringLiteral("Manage DLC"));
+  auto *actDlc = menu->addAction(tr("Manage DLC"));
   connect(actDlc, &QAction::triggered, this, &MainWindow::onCtxManageDlc);
 
   menu->addSeparator();
 
-  auto *actRemove = menu->addAction(QStringLiteral("Remove Game"));
+  auto *actRemove = menu->addAction(tr("Remove Game"));
   actRemove->setEnabled(!m_isGameRunning);
   connect(actRemove, &QAction::triggered, this, &MainWindow::onCtxRemoveGame);
 
-  auto *actHide = menu->addAction(game.is_hidden ? QStringLiteral("Show Game")
-                                                 : QStringLiteral("Hide Game"));
+  auto *actHide = menu->addAction(game.is_hidden ? tr("Show Game")
+                                                 : tr("Hide Game"));
   connect(actHide, &QAction::triggered, this, &MainWindow::onCtxToggleHideGame);
 
   return menu;
@@ -1236,7 +1278,7 @@ void MainWindow::onCtxEditCustomConfig() {
 
 void MainWindow::onCtxResetCustomConfig() {
   auto result = QMessageBox::question(
-      this, QStringLiteral("Reset Custom Configuration"),
+      this, tr("Reset Custom Configuration"),
       QStringLiteral(
           "Are you sure you want to reset the custom configuration for %1?")
           .arg(m_currentContextGame.title),
@@ -1279,8 +1321,8 @@ void MainWindow::onCtxCreateDesktopShortcut() {
     statusBar()->showMessage(
         QStringLiteral("Created shortcut: %1").arg(batPath), 3000);
   } else {
-    QMessageBox::warning(this, QStringLiteral("Error"),
-                         QStringLiteral("Failed to create desktop shortcut."));
+    QMessageBox::warning(this, tr("Error"),
+                         tr("Failed to create desktop shortcut."));
   }
 #else
   showNotImplemented("Desktop Shortcut Creation");
@@ -1301,8 +1343,8 @@ void MainWindow::onCtxOpenSaveDataDir() {
     QDesktopServices::openUrl(QUrl::fromLocalFile(saveDir));
   } else {
     QMessageBox::information(
-        this, QStringLiteral("No Save Data"),
-        QStringLiteral("No save data directory found for this game."));
+        this, tr("No Save Data"),
+        tr("No save data directory found for this game."));
   }
 }
 
@@ -1313,8 +1355,8 @@ void MainWindow::onCtxOpenTrophyDir() {
     QDesktopServices::openUrl(QUrl::fromLocalFile(trophyDir));
   } else {
     QMessageBox::information(
-        this, QStringLiteral("No Trophy Data"),
-        QStringLiteral("No trophy data directory found for this game."));
+        this, tr("No Trophy Data"),
+        tr("No trophy data directory found for this game."));
   }
 }
 
@@ -1325,8 +1367,8 @@ void MainWindow::onCtxOpenShaderCacheDir() {
     QDesktopServices::openUrl(QUrl::fromLocalFile(shaderDir));
   } else {
     QMessageBox::information(
-        this, QStringLiteral("No Shader Cache"),
-        QStringLiteral("No shader cache directory found for this game."));
+        this, tr("No Shader Cache"),
+        tr("No shader cache directory found for this game."));
   }
 }
 
@@ -1347,7 +1389,7 @@ void MainWindow::onCtxManageDlc() {
 
 void MainWindow::onCtxRemoveGame() {
   auto result = QMessageBox::question(
-      this, QStringLiteral("Remove Game"),
+      this, tr("Remove Game"),
       QStringLiteral(
           "Are you sure you want to remove \"%1\" from the game list?\n\n"
           "This will only remove the game from the list, not delete any files.")
@@ -1373,7 +1415,7 @@ void MainWindow::onCtxRemoveGame() {
     m_gameListWidget->setGames(visibleGames);
     m_gameGridView->setGames(visibleGames);
     m_statusGamesLabel->setText(
-        QStringLiteral("Games: %1").arg(visibleGames.size()));
+        tr("Games: %1").arg(visibleGames.size()));
 
     statusBar()->showMessage(
         QStringLiteral("Removed %1").arg(m_currentContextGame.title), 3000);
@@ -1400,32 +1442,34 @@ void MainWindow::onGameStarted(const QString &title, const QString &serial) {
   m_isGameRunning = true;
   updateBootStopButtonState();
   setGameListEnabled(false);
-  statusBar()->showMessage(QStringLiteral("Running: %1").arg(title));
+  statusBar()->showMessage(tr("Running: %1").arg(title));
 }
 
 void MainWindow::onGameStopped() {
   m_isGameRunning = false;
   updateBootStopButtonState();
   setGameListEnabled(true);
-  m_statusFpsLabel->setText(QStringLiteral("FPS: 0.0"));
-  m_statusCpuLabel->setText(QStringLiteral("CPU: 0%"));
-  m_statusGpuLabel->setText(QStringLiteral("GPU: 0%"));
-  statusBar()->showMessage(QStringLiteral("Game stopped"), 3000);
+  m_statusFpsLabel->setText(tr("FPS: 0.0"));
+  m_statusCpuLabel->setText(tr("CPU: 0%"));
+  m_statusGpuLabel->setText(tr("GPU: 0%"));
+  m_statusFrameTimeLabel->setText(tr("Frame: 0.0 ms"));
+  statusBar()->showMessage(tr("Game stopped"), 3000);
 }
 
 void MainWindow::onGameCrashed(const QString &error) {
   m_isGameRunning = false;
   updateBootStopButtonState();
   setGameListEnabled(true);
-  m_statusFpsLabel->setText(QStringLiteral("FPS: 0.0"));
-  m_statusCpuLabel->setText(QStringLiteral("CPU: 0%"));
-  m_statusGpuLabel->setText(QStringLiteral("GPU: 0%"));
+  m_statusFpsLabel->setText(tr("FPS: 0.0"));
+  m_statusCpuLabel->setText(tr("CPU: 0%"));
+  m_statusGpuLabel->setText(tr("GPU: 0%"));
+  m_statusFrameTimeLabel->setText(tr("Frame: 0.0 ms"));
 
   QMessageBox::critical(
-      this, QStringLiteral("Game Crashed"),
+      this, tr("Game Crashed"),
       QStringLiteral("The game has crashed:\n\n%1").arg(error));
 
-  statusBar()->showMessage(QStringLiteral("Game crashed"), 5000);
+  statusBar()->showMessage(tr("Game crashed"), 5000);
 }
 
 void MainWindow::onStatusUpdate(const QString &message) {
@@ -1434,11 +1478,12 @@ void MainWindow::onStatusUpdate(const QString &message) {
 
 void MainWindow::onPerformanceUpdate(double fps, double frameTime, double cpu,
                                      double gpu, double vram) {
-  Q_UNUSED(frameTime)
   Q_UNUSED(vram)
-  m_statusFpsLabel->setText(QStringLiteral("FPS: %1").arg(fps, 0, 'f', 1));
-  m_statusCpuLabel->setText(QStringLiteral("CPU: %1%").arg(cpu, 0, 'f', 0));
-  m_statusGpuLabel->setText(QStringLiteral("GPU: %1%").arg(gpu, 0, 'f', 0));
+  m_statusFpsLabel->setText(tr("FPS: %1").arg(fps, 0, 'f', 1));
+  m_statusCpuLabel->setText(tr("CPU: %1%").arg(cpu, 0, 'f', 0));
+  m_statusGpuLabel->setText(tr("GPU: %1%").arg(gpu, 0, 'f', 0));
+  m_statusFrameTimeLabel->setText(
+      tr("Frame: %1 ms").arg(frameTime, 0, 'f', 2));
 }
 
 // ============================================================================
@@ -1456,5 +1501,5 @@ void MainWindow::onSearchTextChanged(const QString &text) {
 
 void MainWindow::showNotImplemented(const QString &feature) {
   statusBar()->showMessage(
-      QStringLiteral("Not implemented yet: %1").arg(feature), 3000);
+      tr("Not implemented yet: %1").arg(feature), 3000);
 }

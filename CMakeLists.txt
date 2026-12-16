@@ -50,7 +50,7 @@ endif()
 # ----------------------------------------------------------------------------
 # Find Qt6
 # ----------------------------------------------------------------------------
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Network LinguistTools)
 message(STATUS "Qt6 found: ${Qt6_DIR}")
 
 # ----------------------------------------------------------------------------
@@ -65,17 +65,21 @@ message(STATUS "Vulkan found: ${Vulkan_INCLUDE_DIRS}")
 # Try pkg-config first, fall back to find_package
 find_package(PkgConfig QUIET)
 if(PkgConfig_FOUND)
-    pkg_check_modules(SDL2 QUIET sdl2)
+    pkg_check_modules(SDL2 QUIET sdl2>=2.0.14)
 endif()
 if(NOT SDL2_FOUND)
-    find_package(SDL2 QUIET)
+    # Prefer the imported target exported by vcpkg on Windows.
+    find_package(SDL2 2.0.14 CONFIG QUIET)
     if(SDL2_FOUND)
-        set(SDL2_INCLUDE_DIRS ${SDL2_INCLUDE_DIRS})
-        set(SDL2_LIBRARIES ${SDL2_LIBRARIES})
+        if(TARGET SDL2::SDL2)
+            set(SDL2_LIBRARIES SDL2::SDL2)
+        elseif(TARGET SDL2::SDL2-static)
+            set(SDL2_LIBRARIES SDL2::SDL2-static)
+        endif()
     endif()
 endif()
 if(NOT SDL2_FOUND)
-    message(WARNING "SDL2 not found. Audio/input functionality may be limited.")
+    message(FATAL_ERROR "SDL2 >= 2.0.14 is required for DualSense HIDAPI support and audio support.")
 endif()
 
 # ----------------------------------------------------------------------------
@@ -160,6 +164,12 @@ qt6_add_resources(RPCS4_RESOURCES ${RESOURCE_FILE})
 qt6_add_executable(rpcs4
     ${GUI_SOURCES}
     ${RPCS4_RESOURCES}
+)
+
+# Compile and embed the Arabic Qt translation catalog in the executable.
+qt_add_translations(rpcs4
+    TS_FILES ${CMAKE_SOURCE_DIR}/translations/rpcs4_ar.ts
+    RESOURCE_PREFIX "/i18n"
 )
 
 # GUI include paths - src/ is the root for all #include "gui/..." etc.

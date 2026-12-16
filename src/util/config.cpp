@@ -976,6 +976,21 @@ void EmuSettings::setShowStatusBar(bool show) {
   m_settings.setValue(QStringLiteral("UI/ShowStatusBar"), show);
 }
 
+QString EmuSettings::uiLanguage() const {
+  QMutexLocker locker(&m_mutex);
+  return m_settings.value(QStringLiteral("UI/Language"),
+                          QStringLiteral("en")).toString();
+}
+
+void EmuSettings::setUiLanguage(const QString &language) {
+  QMutexLocker locker(&m_mutex);
+  const QString normalized =
+      language.compare(QStringLiteral("ar"), Qt::CaseInsensitive) == 0
+          ? QStringLiteral("ar")
+          : QStringLiteral("en");
+  m_settings.setValue(QStringLiteral("UI/Language"), normalized);
+}
+
 QString EmuSettings::windowGeometry() const {
   QMutexLocker locker(&m_mutex);
   return m_settings.value(QStringLiteral("UI/WindowGeometry"), QString())

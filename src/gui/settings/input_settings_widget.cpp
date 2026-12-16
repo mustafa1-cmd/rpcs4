@@ -320,7 +320,7 @@ void InputSettingsWidget::onNextPlayer() {
 void InputSettingsWidget::loadSettings() {
   // Input settings are not currently persisted in EmuSettings.
   // Load defaults.
-  m_handlerCombo->setCurrentIndex(1); // DualShock 4
+  m_handlerCombo->setCurrentIndex(0); // DualSense
   m_deviceCombo->setCurrentIndex(0);  // Not Connected
 }
 
