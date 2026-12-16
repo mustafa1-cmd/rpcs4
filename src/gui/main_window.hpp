@@ -196,6 +196,7 @@ private:
   QLabel *m_statusFpsLabel = nullptr;
   QLabel *m_statusCpuLabel = nullptr;
   QLabel *m_statusGpuLabel = nullptr;
+  QLabel *m_statusFrameTimeLabel = nullptr;
 
   // Emulation state
   bool m_isGameRunning = false;
