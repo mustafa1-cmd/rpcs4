@@ -26,8 +26,18 @@ LicenseFile=..\..\LICENSE
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
 
+[CustomMessages]
+english.CreateDesktopIcon=Create a desktop shortcut
+arabic.CreateDesktopIcon=إنشاء اختصار على سطح المكتب
+english.AdditionalShortcuts=Additional shortcuts:
+arabic.AdditionalShortcuts=اختصارات إضافية:
+english.InstallingVCRedist=Installing Microsoft Visual C++ Runtime...
+arabic.InstallingVCRedist=جارٍ تثبيت مكتبات Microsoft Visual C++...
+english.LaunchRPCS4=Launch RPCS4
+arabic.LaunchRPCS4=تشغيل RPCS4
+
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalShortcuts}"; Flags: unchecked
 
 [Files]
 Source: "..\..\stage\bin\*"; DestDir: "{app}"; Excludes: "vc_redist.x64.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -38,8 +48,8 @@ Name: "{autoprograms}\RPCS4"; Filename: "{app}\rpcs4.exe"
 Name: "{autodesktop}\RPCS4"; Filename: "{app}\rpcs4.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Microsoft Visual C++ Runtime..."; Flags: waituntilterminated; Check: not IsVCRedistInstalled
-Filename: "{app}\rpcs4.exe"; Description: "Launch RPCS4"; Flags: postinstall nowait skipifsilent
+Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "{cm:InstallingVCRedist}"; Flags: waituntilterminated; Check: not IsVCRedistInstalled
+Filename: "{app}\rpcs4.exe"; Description: "{cm:LaunchRPCS4}"; Flags: postinstall nowait skipifsilent
 
 [Code]
 function IsVCRedistInstalled: Boolean;
