@@ -9,6 +9,8 @@ on:
       - master
   workflow_dispatch:
   push:
+    branches:
+      - 'enhanced/**'
     tags:
       - 'v*'
 
