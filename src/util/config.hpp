@@ -348,6 +348,9 @@ public:
   bool showStatusBar() const;
   void setShowStatusBar(bool show);
 
+  QString uiLanguage() const;
+  void setUiLanguage(const QString &language);
+
   QString windowGeometry() const;
   void setWindowGeometry(const QString &geometry);
 
